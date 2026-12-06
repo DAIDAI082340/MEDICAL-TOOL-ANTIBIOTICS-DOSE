@@ -1,7 +1,7 @@
 // Service Worker for 臨床抗生素腎功能劑量調整速查系統
-// Version: v0.6.7
+// Version: v0.6.8
 
-const CACHE_NAME = 'antibiotics-dose-v0.6.7';
+const CACHE_NAME = 'antibiotics-dose-v0.6.8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -51,8 +51,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Bypass cache for explicit connectivity checks (no-store)
-  if (request.cache === 'no-store') {
-    event.respondWith(fetch(request.url, { cache: 'no-store' }));
+  if (request.cache === 'no-store' && request.mode !== 'navigate') {
     return;
   }
 
@@ -78,7 +77,9 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(() => {
-          return caches.match(request).then((cached) => cached || caches.match('./index.html'));
+          return caches.match(request)
+            .then((cached) => cached || caches.match('./index.html'))
+            .then((cached) => cached || caches.match('./'));
         })
     );
     return;

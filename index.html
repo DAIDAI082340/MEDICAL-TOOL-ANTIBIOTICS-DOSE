@@ -47,6 +47,7 @@
             margin: 0;
             padding: 0;
             overflow: hidden;
+            overscroll-behavior-y: contain;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Microsoft JhengHei", Arial, sans-serif;
             background-color: var(--bg);
             color: var(--text-main);
@@ -55,9 +56,9 @@
 
         .container {
             max-width: 1480px;
-            height: 100vh;
+            height: 100%;
             margin: 0 auto;
-            padding-top: max(10px, env(safe-area-inset-top));
+            padding-top: 10px;
             padding-bottom: max(12px, env(safe-area-inset-bottom));
             padding-left: max(16px, env(safe-area-inset-left));
             padding-right: max(16px, env(safe-area-inset-right));
@@ -116,15 +117,42 @@
             background: #B45309;
         }
 
-        /* Header Banner */
-        .header {
-            flex-shrink: 0;
+        /* Fixed Header Banner */
+        header.header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 150;
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
-            padding: 11px 20px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(31, 78, 121, 0.15);
-            margin-bottom: 8px;
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-bottom: 10px;
+            padding-left: max(16px, env(safe-area-inset-left));
+            padding-right: max(16px, env(safe-area-inset-right));
+            box-shadow: 0 2px 10px rgba(31, 78, 121, 0.2);
+            margin: 0;
+            border-radius: 0;
+        }
+
+        header.header::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: -60px;
+            height: 62px;
+            z-index: -1;
+            pointer-events: none;
+            background: #1F4E79;
+        }
+
+        .header-inner {
+            max-width: 1480px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -504,7 +532,7 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 8px;
-            padding: 8px 12px;
+            padding: 8px 10px;
             text-align: center;
         }
 
@@ -515,7 +543,7 @@
         }
 
         .dose-box .val {
-            font-size: 1.15rem;
+            font-size: clamp(0.95rem, 1.05vw, 1.05rem);
             font-weight: bold;
             white-space: pre-line;
             line-height: 1.42;
@@ -550,26 +578,25 @@
                 width: 100%;
                 max-width: 100vw;
                 height: auto;
-                min-height: 100vh;
+                min-height: 0;
                 padding: 0 !important;
                 overflow: visible;
                 overflow-x: clip;
             }
-            .header {
-                position: sticky;
-                top: 0;
-                z-index: 100;
-                width: 100%;
-                max-width: 100%;
-                margin: 0 0 8px 0;
+            header.header {
                 border-radius: 0 0 12px 12px;
                 padding-top: max(10px, env(safe-area-inset-top));
-                padding-bottom: 10px;
+                padding-bottom: 8px;
                 padding-left: max(14px, env(safe-area-inset-left));
                 padding-right: max(14px, env(safe-area-inset-right));
                 box-shadow: 0 3px 10px rgba(31, 78, 121, 0.22);
             }
-            .header > div {
+            .header-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 5px;
+            }
+            .header-inner > div {
                 min-width: 0;
                 max-width: 100%;
             }
@@ -590,6 +617,7 @@
                 width: 100%;
                 max-width: 100%;
                 min-width: 0;
+                padding-top: 8px;
                 padding-left: max(10px, env(safe-area-inset-left));
                 padding-right: max(10px, env(safe-area-inset-right));
                 padding-bottom: max(32px, env(safe-area-inset-bottom));
@@ -660,7 +688,14 @@
                 min-width: 0;
                 flex: 1;
             }
-            .pwa-install-btn { padding: 4px 10px; font-size: 0.8rem; margin-top: 2px; }
+            .pwa-install-btn {
+                align-self: flex-end;
+                padding: 2px 8px;
+                font-size: 0.72rem;
+                border-radius: 6px;
+                margin-top: 0;
+                gap: 4px;
+            }
         }
 
         /* PWA Install Button & Modal */
@@ -723,9 +758,9 @@
 <body>
 <div id="ptrIndicator" class="ptr-indicator" aria-live="polite">↓ 繼續下拉以更新</div>
 
-<div class="container">
-    <!-- Header -->
-    <div class="header">
+<!-- Fixed Header -->
+<header class="header" id="appHeader">
+    <div class="header-inner">
         <div>
             <h1>
                 <img src="assets/icons/favicon-32.png" alt="Logo" style="width: 28px; height: 28px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); vertical-align: middle;">
@@ -738,7 +773,9 @@
             <span>安裝 App</span>
         </button>
     </div>
+</header>
 
+<div class="container">
     <div class="ptr-content" id="ptrContent">
     <!-- Top Fixed Section: Everything above table -->
     <div class="top-fixed-section">
@@ -1787,18 +1824,25 @@ function populateCategoryDropdown() {
     });
 }
 
-// Populate Brand & Generic Dropdowns in A-Z order (filtered by category & route)
-function populateDrugDropdowns(catFilter = "ALL", routeFilter = "ALL") {
+// Populate Brand & Generic Dropdowns in A-Z order (filtered by category, route & search term)
+function populateDrugDropdowns(catFilter = "ALL", routeFilter = "ALL", searchTerm = "") {
     const prevBrand = brandSelect ? brandSelect.value : "";
     const prevGeneric = genericSelect ? genericSelect.value : "";
+    const term = (searchTerm || "").trim().toLowerCase();
 
-    // 1. 商品名選單：依商品名 A–Z 排序
-    brandSelect.innerHTML = '<option value="">-- 依商品名 (A–Z 依序排列) --</option>';
-    const brandList = flatDrugList.filter(d => {
+    const filteredDrugs = flatDrugList.filter(d => {
         const matchesCat = (catFilter === "ALL") || (d.category === catFilter);
         const matchesRoute = (routeFilter === "ALL") || d.route.includes(routeFilter);
-        return matchesCat && matchesRoute;
-    }).sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+        const matchesSearch = !term || matchesSearchTerm(d, term).matched;
+        return matchesCat && matchesRoute && matchesSearch;
+    });
+
+    // 1. 商品名選單：依商品名 A–Z 排序
+    const brandPlaceholder = term
+        ? `-- 依商品名 (符合 ${filteredDrugs.length} 項) --`
+        : '-- 依商品名 (A–Z 依序排列) --';
+    brandSelect.innerHTML = `<option value="">${brandPlaceholder}</option>`;
+    const brandList = filteredDrugs.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 
     brandList.forEach(d => {
         const opt = document.createElement("option");
@@ -1814,12 +1858,11 @@ function populateDrugDropdowns(catFilter = "ALL", routeFilter = "ALL") {
     }
 
     // 2. 學名選單：依學名 A–Z 排序
-    genericSelect.innerHTML = '<option value="">-- 依學名 (A–Z 依序排列) --</option>';
-    const genericList = flatDrugList.filter(d => {
-        const matchesCat = (catFilter === "ALL") || (d.category === catFilter);
-        const matchesRoute = (routeFilter === "ALL") || d.route.includes(routeFilter);
-        return matchesCat && matchesRoute;
-    }).sort((a, b) => (a.genericFirstName || a.genericName).localeCompare(b.genericFirstName || b.genericName, 'en', { sensitivity: 'base' }));
+    const genericPlaceholder = term
+        ? `-- 依學名 (符合 ${filteredDrugs.length} 項) --`
+        : '-- 依學名 (A–Z 依序排列) --';
+    genericSelect.innerHTML = `<option value="">${genericPlaceholder}</option>`;
+    const genericList = filteredDrugs.slice().sort((a, b) => (a.genericFirstName || a.genericName).localeCompare(b.genericFirstName || b.genericName, 'en', { sensitivity: 'base' }));
 
     genericList.forEach(d => {
         const opt = document.createElement("option");
@@ -2010,12 +2053,13 @@ function selectDrug(drug) {
     renderTable();
 }
 
-// 1. Search input event: filter table first without auto-opening featured card
+// 1. Search input event: filter table and dropdowns first without auto-opening featured card
 searchInput.addEventListener("input", () => {
     selectedDrugName = null; // typing un-isolates single selection
     updateFeaturedCard(null);
     if (brandSelect) brandSelect.value = "";
     if (genericSelect) genericSelect.value = "";
+    populateDrugDropdowns(currentCategory, currentRoute, searchInput.value.trim().toLowerCase());
     renderTable();
 });
 
@@ -2039,7 +2083,7 @@ searchInput.addEventListener("keydown", (e) => {
 // 2. Category Select event
 categorySelect.addEventListener("change", (e) => {
     currentCategory = e.target.value;
-    populateDrugDropdowns(currentCategory, currentRoute);
+    populateDrugDropdowns(currentCategory, currentRoute, searchInput.value.trim().toLowerCase());
 
     if (selectedDrugName) {
         const drug = flatDrugList.find(d => d.name === selectedDrugName);
@@ -2091,7 +2135,7 @@ filterBtns.forEach(btn => {
         filterBtns.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         currentRoute = btn.getAttribute("data-route");
-        populateDrugDropdowns(currentCategory, currentRoute);
+        populateDrugDropdowns(currentCategory, currentRoute, searchInput.value.trim().toLowerCase());
 
         if (selectedDrugName) {
             const drug = flatDrugList.find(d => d.name === selectedDrugName);
@@ -2116,7 +2160,7 @@ resetBtn.addEventListener("click", () => {
     filterBtns.forEach(b => {
         b.classList.toggle("active", b.getAttribute("data-route") === "ALL");
     });
-    populateDrugDropdowns("ALL", "ALL");
+    populateDrugDropdowns("ALL", "ALL", "");
     if (brandSelect) brandSelect.value = "";
     if (genericSelect) genericSelect.value = "";
     updateFeaturedCard(null);
@@ -2199,6 +2243,31 @@ if ('serviceWorker' in navigator) {
     });
 }
 
+// Fixed Header Height Sync (prevents content occlusion on desktop and mobile)
+(function syncHeaderOffset() {
+    const header = document.getElementById("appHeader");
+    if (!header) return;
+
+    function updateOffset() {
+        const h = header.offsetHeight;
+        if (h > 0 && document.body) {
+            document.body.style.paddingTop = h + "px";
+        }
+    }
+
+    updateOffset();
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", updateOffset);
+    }
+    window.addEventListener("load", updateOffset);
+    window.addEventListener("resize", updateOffset);
+    window.addEventListener("orientationchange", updateOffset);
+    if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(updateOffset);
+        ro.observe(header);
+    }
+})();
+
 // Pull-to-Refresh (Network-First check with 4 anti-accidental-touch protections)
 (function initPullToRefresh() {
     const ptrIndicator = document.getElementById("ptrIndicator");
@@ -2206,8 +2275,9 @@ if ('serviceWorker' in navigator) {
     if (!ptrIndicator || !ptrContent) return;
 
     const JITTER_TOLERANCE = 10;
-    const PREVENT_DEFAULT_THRESHOLD = 14;
-    const TRIGGER_THRESHOLD = 95;
+    const DEADZONE_PX = 36;
+    const TRIGGER_PX = 165;
+    const DAMPING_FACTOR = 0.36;
     const MAX_PULL_OFFSET = 52;
     const NETWORK_TIMEOUT_MS = 4000;
     const OFFLINE_HIDE_MS = 1800;
@@ -2357,27 +2427,30 @@ if ('serviceWorker' in navigator) {
 
         if (gestureLock !== "vertical") return;
 
-        if (dy > PREVENT_DEFAULT_THRESHOLD && e.cancelable) {
-            e.preventDefault();
-        }
-
         pullDistance = Math.max(0, dy);
-        const dampedOffset = Math.min(MAX_PULL_OFFSET, pullDistance * 0.45);
-        ptrContent.style.transform = `translate3d(0, ${dampedOffset.toFixed(1)}px, 0)`;
+        if (pullDistance > DEADZONE_PX) {
+            if (e.cancelable) {
+                e.preventDefault();
+            }
+            const dampedOffset = Math.min(MAX_PULL_OFFSET, (pullDistance - DEADZONE_PX) * DAMPING_FACTOR);
+            ptrContent.style.transform = `translate3d(0, ${dampedOffset.toFixed(1)}px, 0)`;
 
-        // Protection (4): 95px threshold; pushing back below 95px cancels ready state
-        if (pullDistance >= TRIGGER_THRESHOLD) {
-            showIndicator("↻ 放開立即更新", "ready", 1);
-        } else if (pullDistance > PREVENT_DEFAULT_THRESHOLD) {
-            showIndicator("↓ 繼續下拉以更新", null, pullDistance / TRIGGER_THRESHOLD);
+            // Protection (4): 165px threshold; pushing back below 165px cancels ready state
+            if (pullDistance >= TRIGGER_PX) {
+                showIndicator("↻ 放開立即更新", "ready", 1);
+            } else {
+                const progress = (pullDistance - DEADZONE_PX) / (TRIGGER_PX - DEADZONE_PX);
+                showIndicator("↓ 繼續下拉以更新", null, progress);
+            }
         } else {
+            ptrContent.style.transform = "";
             hideIndicator();
         }
     }, { passive: false });
 
     document.addEventListener("touchend", () => {
         if (!isTracking) return;
-        const shouldRefresh = gestureLock === "vertical" && pullDistance >= TRIGGER_THRESHOLD && !isRefreshing;
+        const shouldRefresh = gestureLock === "vertical" && pullDistance >= TRIGGER_PX && !isRefreshing;
         resetDragVisuals();
 
         if (shouldRefresh) {
