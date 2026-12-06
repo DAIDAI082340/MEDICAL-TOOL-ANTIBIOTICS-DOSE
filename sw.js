@@ -1,7 +1,7 @@
 // Service Worker for 臨床抗生素腎功能劑量調整速查系統
-// Version: v0.6.6
+// Version: v0.6.7
 
-const CACHE_NAME = 'antibiotics-dose-v0.6.6';
+const CACHE_NAME = 'antibiotics-dose-v0.6.7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -50,21 +50,35 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // HTML page: Network-first (so dosage updates on GitHub are fetched immediately), with offline cache fallback
-  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
+  // Bypass cache for explicit connectivity checks (no-store)
+  if (request.cache === 'no-store') {
+    event.respondWith(fetch(request.url, { cache: 'no-store' }));
+    return;
+  }
+
+  // HTML page: Network-first with no-cache (so dosage updates on GitHub are fetched immediately), with offline cache fallback
+  if (
+    request.mode === 'navigate' ||
+    request.headers.get('accept')?.includes('text/html') ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html')
+  ) {
     event.respondWith(
-      fetch(request)
+      fetch(request.url, { cache: 'no-cache' })
         .then((networkResponse) => {
           if (networkResponse && networkResponse.status === 200) {
             const responseClone = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {
               cache.put(request, responseClone);
+              if (url.pathname.endsWith('/') || url.pathname.endsWith('/index.html')) {
+                cache.put('./index.html', responseClone.clone());
+              }
             });
           }
           return networkResponse;
         })
         .catch(() => {
-          return caches.match('./index.html').then((cached) => cached || caches.match(request));
+          return caches.match(request).then((cached) => cached || caches.match('./index.html'));
         })
     );
     return;

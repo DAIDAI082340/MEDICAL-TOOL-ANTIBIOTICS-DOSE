@@ -73,8 +73,52 @@
             flex-shrink: 0;
         }
 
+        .ptr-content {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Pull-to-Refresh Indicator */
+        .ptr-indicator {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 0px) + 10px);
+            left: 50%;
+            transform: translate(-50%, -140%);
+            z-index: 250;
+            background: rgba(31, 78, 121, 0.96);
+            color: #FFFFFF;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+        }
+
+        .ptr-indicator.visible {
+            opacity: 1;
+        }
+
+        .ptr-indicator.ready {
+            background: #166534;
+        }
+
+        .ptr-indicator.loading {
+            background: #1F4E79;
+        }
+
+        .ptr-indicator.offline {
+            background: #B45309;
+        }
+
         /* Header Banner */
         .header {
+            flex-shrink: 0;
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             color: white;
             padding: 11px 20px;
@@ -324,6 +368,45 @@
             font-size: 1.04rem;
         }
 
+        .drug-title-main {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            line-height: 1.35;
+        }
+
+        .drug-brand-text {
+            font-weight: 700;
+            color: #102a43;
+        }
+
+        .drug-spec-pill {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #475569;
+            background: #F1F5F9;
+            padding: 1px 7px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .drug-generic-sub {
+            margin-top: 2px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: #64748B;
+            line-height: 1.35;
+        }
+
+        .drug-alias-hint {
+            margin-top: 3px;
+            font-size: 0.79rem;
+            font-weight: 500;
+            color: #64748B;
+            line-height: 1.3;
+        }
+
         .route-badge {
             display: inline-block;
             padding: 3px 8px;
@@ -388,8 +471,27 @@
             color: var(--primary);
             margin-bottom: 8px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: space-between;
+            gap: 10px;
+        }
+
+        .featured-alert-box {
+            display: none;
+            background: #FEF2F2;
+            border: 1.5px solid #F87171;
+            border-left: 5px solid #DC2626;
+            color: #B91C1C;
+            border-radius: 8px;
+            padding: 9px 12px;
+            margin-bottom: 10px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .featured-alert-box.active {
+            display: block;
         }
 
         .grid-dose {
@@ -438,29 +540,63 @@
         }
 
         @media (max-width: 768px) {
-            html, body { overflow: auto; height: auto; }
+            html, body {
+                overflow-y: auto;
+                overflow-x: clip;
+                height: auto;
+                overscroll-behavior-y: contain;
+            }
             .container {
+                width: 100%;
+                max-width: 100vw;
                 height: auto;
                 min-height: 100vh;
-                padding-top: max(14px, env(safe-area-inset-top)) !important;
-                padding-bottom: max(32px, env(safe-area-inset-bottom)) !important;
-                padding-left: max(10px, env(safe-area-inset-left)) !important;
-                padding-right: max(10px, env(safe-area-inset-right)) !important;
+                padding: 0 !important;
                 overflow: visible;
+                overflow-x: clip;
             }
             .header {
-                padding: 10px 14px;
-                margin-top: 4px;
-                margin-bottom: 8px;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+                width: 100%;
+                max-width: 100%;
+                margin: 0 0 8px 0;
+                border-radius: 0 0 12px 12px;
+                padding-top: max(10px, env(safe-area-inset-top));
+                padding-bottom: 10px;
+                padding-left: max(14px, env(safe-area-inset-left));
+                padding-right: max(14px, env(safe-area-inset-right));
+                box-shadow: 0 3px 10px rgba(31, 78, 121, 0.22);
+            }
+            .header > div {
+                min-width: 0;
+                max-width: 100%;
             }
             .header h1 {
                 font-size: 1.15rem;
                 line-height: 1.35;
                 gap: 8px;
+                overflow-wrap: anywhere;
+                word-break: break-word;
             }
             .header p {
                 font-size: 0.84rem;
                 line-height: 1.35;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+            .ptr-content {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                padding-left: max(10px, env(safe-area-inset-left));
+                padding-right: max(10px, env(safe-area-inset-right));
+                padding-bottom: max(32px, env(safe-area-inset-bottom));
+            }
+            .search-panel, .status-bar, .table-responsive, .featured-card {
+                max-width: 100%;
+                min-width: 0;
             }
             .search-panel {
                 padding: 10px;
@@ -476,6 +612,10 @@
                 flex: 1 1 100% !important;
                 min-width: 100% !important;
             }
+            .select-wrapper select {
+                max-width: 100%;
+                text-overflow: ellipsis;
+            }
             .filter-buttons {
                 flex-wrap: wrap !important;
                 width: 100% !important;
@@ -486,9 +626,40 @@
                 flex: 1 1 calc(50% - 6px);
                 text-align: center;
             }
-            table { font-size: 0.92rem; }
-            th, td { padding: 11px 12px; }
+            .status-bar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                font-size: 0.88rem;
+                line-height: 1.45;
+            }
+            .status-tip {
+                font-size: 0.82rem;
+            }
+            table {
+                font-size: 0.92rem;
+                table-layout: fixed;
+                width: 100%;
+            }
+            th {
+                white-space: normal;
+                padding: 10px 10px;
+            }
+            td {
+                padding: 11px 12px;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
             .featured-card { margin-top: 10px; margin-bottom: 20px; }
+            .featured-title {
+                align-items: flex-start;
+                gap: 8px;
+                font-size: 1.12rem;
+            }
+            .featured-title > div {
+                min-width: 0;
+                flex: 1;
+            }
             .pwa-install-btn { padding: 4px 10px; font-size: 0.8rem; margin-top: 2px; }
         }
 
@@ -550,25 +721,27 @@
     </style>
 </head>
 <body>
+<div id="ptrIndicator" class="ptr-indicator" aria-live="polite">↓ 繼續下拉以更新</div>
 
 <div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div>
+            <h1>
+                <img src="assets/icons/favicon-32.png" alt="Logo" style="width: 28px; height: 28px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); vertical-align: middle;">
+                <span>臨床抗生素腎功能劑量調整速查系統</span>
+            </h1>
+            <p>依據 eGFR 分級速查（>50、10–50、<10 mL/min/1.73m2 與透析劑量），支援即時關鍵字搜尋與分類快選。</p>
+        </div>
+        <button id="pwaInstallBtn" class="pwa-install-btn" title="安裝為手機桌面 App">
+            <span>📲</span>
+            <span>安裝 App</span>
+        </button>
+    </div>
+
+    <div class="ptr-content" id="ptrContent">
     <!-- Top Fixed Section: Everything above table -->
     <div class="top-fixed-section">
-        <!-- Header -->
-        <div class="header">
-            <div>
-                <h1>
-                    <img src="assets/icons/favicon-32.png" alt="Logo" style="width: 28px; height: 28px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,0.3); vertical-align: middle;">
-                    <span>臨床抗生素腎功能劑量調整速查系統</span>
-                </h1>
-                <p>依據 eGFR 分級速查（>50、10–50、<10 mL/min/1.73m2 與透析劑量），支援即時關鍵字搜尋與分類快選。</p>
-            </div>
-            <button id="pwaInstallBtn" class="pwa-install-btn" title="安裝為手機桌面 App">
-                <span>📲</span>
-                <span>安裝 App</span>
-            </button>
-        </div>
-
         <!-- Interactive Query Toolbar -->
         <div class="search-panel">
             <div class="search-box-wrapper">
@@ -623,12 +796,17 @@
     <!-- Single Selected Drug Card (Quick Highlight - Placed at the bottom) -->
     <div class="featured-card" id="featuredCard">
         <div class="featured-title">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <span id="featName">藥物名稱</span>
-                <span id="featRouteContainer"><span id="featRoute" class="route-badge route-iv">IV</span></span>
+            <div style="min-width: 0;">
+                <div class="drug-title-main">
+                    <span id="featName">藥物名稱</span>
+                    <span id="featSpec" class="drug-spec-pill" style="display: none;"></span>
+                    <span id="featRouteContainer"><span id="featRoute" class="route-badge route-iv">IV</span></span>
+                </div>
+                <div id="featGeneric" class="drug-generic-sub" style="display: none;"></div>
             </div>
-            <button id="closeFeatBtn" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: #888; padding: 2px 8px; border-radius: 4px;" title="關閉單藥卡片">✕</button>
+            <button id="closeFeatBtn" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: #888; padding: 2px 8px; border-radius: 4px; flex-shrink: 0;" title="關閉單藥卡片">✕</button>
         </div>
+        <div id="featAlert" class="featured-alert-box"></div>
         <div class="grid-dose">
             <div class="dose-box c-stat">
                 <div class="label">Stat / Loading Dose</div>
@@ -651,6 +829,7 @@
             <strong>📌 臨床備註：</strong><span id="featNote" style="white-space: pre-line; display: inline-block; vertical-align: top; margin-top: 1px;">—</span>
         </div>
 </div>
+    </div><!-- /.ptr-content -->
 </div>
 
 <!-- PWA Install Guide Modal -->
@@ -932,8 +1111,9 @@ const drugDatabase = [
                 ],
                 stat: "—",
                 norm: "2g/0.5g Q8H (drip 2h)",
-                mod: "1g/0.25g Q8H (31–50)\n1g/0.25g Q12H (16–30)",
-                sev: "0.75g/0.1875g QD (6–15)\n0.75g/0.1875g Q48H (HD)\n(HD：透析後給藥或QN、HS)",
+                mod: "1g/0.25g (0.5vial) Q8H (31–50)\n1g/0.25g (0.5vial) Q12H (16–30)",
+                sev: "0.75g/0.1875g (0.375vial) QD (6–15)\n0.75g/0.1875g (0.375vial) Q48H (HD)\n(HD：透析後給藥或QN、HS)",
+                infusionWarning: "🚨 重要輸注警示：Zavicefta 必須緩慢靜脈滴注 2 小時（120 分鐘）",
                 note: "【調配抽藥】1 瓶加 10 mL 滅菌水溶勻 (總體積約 12.0 mL，排氣針頭需待完全溶解後才插入)。\n★ 減量抽取體積：\n• 抽 6.0 mL = 1000mg/250mg (中度腎不全 16–50)\n• 抽 4.5 mL = 750mg/187.5mg (重度 6–15 或 HD)\n【輸注法】移入 100 mL 輸注袋 (NS / D5W / LR)，IV pump 以 120 分鐘輸注完畢；調配至完成不應超過 30 分鐘；HD 於透析結束後給藥 (Q48H)。"
             },
             {
@@ -1103,6 +1283,7 @@ const drugDatabase = [
                 norm: "1g Q12H",
                 mod: "1g QD–Q3D (隨 HD 後打)",
                 sev: "500mg Q2–3D\n(HD：透析後給藥或QN、HS)",
+                infusionWarning: "🚨 重要輸注警示：Vancomycin 必須緩慢靜脈滴注 1 小時以上（建議 60–120 分鐘，預防紅人症候群）",
                 note: "MRSA 首選一線藥物；⚠️ 每次至少滴注 60–120 分鐘以預防紅人症候群 (Red Man Syndrome)；具腎毒性，常規需監測 Trough 濃度 (15–20 μg/mL)；隨 HD 後給藥。"
             },
             {
@@ -1498,11 +1679,90 @@ function getDisplayGenericFirst(drug) {
     }
 }
 
-function getSearchText(drug) {
-    const brandNames = (drug.brands || []).map(b => b.name).join(" ");
-    const codes = (drug.brands || []).map(b => b.code || "").join(" ");
-    const vendors = (drug.brands || []).map(b => b.vendor || "").join(" ");
-    return `${drug.name || ""} ${drug.genericName || ""} ${brandNames} ${codes} ${vendors} ${drug.spec || ""} ${drug.note || ""} ${drug.norm || ""} ${drug.mod || ""} ${drug.sev || ""}`.toLowerCase();
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function tokenizeSearchField(text) {
+    if (!text) return [];
+    return String(text)
+        .toLowerCase()
+        .split(/[\s\/,\(\)\[\]\-]+/)
+        .filter(Boolean);
+}
+
+function buildSearchData(drug) {
+    const activeBrandStr = getActiveBrandString(drug);
+    const activeNames = (drug.brands || []).filter(b => b.status === "active").map(b => b.name);
+    const inactiveNames = (drug.brands || []).filter(b => b.status !== "active").map(b => b.name);
+    const codes = (drug.brands || []).map(b => b.code || "").filter(Boolean);
+
+    const primaryTokens = new Set([
+        ...tokenizeSearchField(activeBrandStr),
+        ...activeNames.flatMap(tokenizeSearchField),
+        ...tokenizeSearchField(drug.genericName),
+        ...codes.flatMap(tokenizeSearchField)
+    ]);
+
+    const inactiveEntries = inactiveNames.map(name => ({
+        name,
+        tokens: tokenizeSearchField(name)
+    }));
+
+    return {
+        primaryTokens: Array.from(primaryTokens),
+        inactiveEntries
+    };
+}
+
+function matchesSearchTerm(drug, term) {
+    const clean = (term || "").trim().toLowerCase();
+    if (!clean) return { matched: true, matchedAlias: null };
+
+    const words = clean.split(/\s+/).filter(Boolean);
+    const data = drug.searchData || buildSearchData(drug);
+
+    // Check primary fields (active brand, generic name parts, hospital code)
+    const primaryMatch = words.every(w => data.primaryTokens.some(t => t.startsWith(w)));
+    if (primaryMatch) {
+        return { matched: true, matchedAlias: null };
+    }
+
+    // Check inactive / historical brand names via token prefix
+    for (const entry of data.inactiveEntries) {
+        if (words.every(w => entry.tokens.some(t => t.startsWith(w)))) {
+            return { matched: true, matchedAlias: entry.name };
+        }
+    }
+
+    // Fallback: combination across primary + all inactive tokens
+    const allTokens = [
+        ...data.primaryTokens,
+        ...data.inactiveEntries.flatMap(e => e.tokens)
+    ];
+    if (words.every(w => allTokens.some(t => t.startsWith(w)))) {
+        const hitAliases = data.inactiveEntries
+            .filter(e => words.some(w => e.tokens.some(t => t.startsWith(w))))
+            .map(e => e.name);
+        return { matched: true, matchedAlias: hitAliases[0] || null };
+    }
+
+    return { matched: false, matchedAlias: null };
+}
+
+function highlightSearchMatch(text, term) {
+    const safe = escapeHtml(text);
+    const clean = (term || "").trim();
+    if (!clean) return safe;
+    const words = clean.split(/\s+/).filter(Boolean).sort((a, b) => b.length - a.length);
+    if (words.length === 0) return safe;
+    const escapedWords = words.map(escapeRegExp).join("|");
+    const regex = new RegExp(`(^|[^a-zA-Z0-9])(${escapedWords})`, "gi");
+    return safe.replace(regex, `$1<span class="highlight-match">$2</span>`);
 }
 
 // Flat Drug List & Initialize Display Names & Search Index
@@ -1511,7 +1771,7 @@ drugDatabase.forEach(cat => {
     cat.drugs.forEach(d => {
         d.name = getDisplayFullName(d);
         d.genericFirstName = getDisplayGenericFirst(d);
-        d.searchIndex = getSearchText(d);
+        d.searchData = buildSearchData(d);
         flatDrugList.push({ ...d, category: cat.category });
     });
 });
@@ -1587,11 +1847,52 @@ function getRouteBadge(route) {
 
 // Update Top Featured Card
 function updateFeaturedCard(drug) {
+    const featAlert = document.getElementById("featAlert");
+    const featSpec = document.getElementById("featSpec");
+    const featGeneric = document.getElementById("featGeneric");
+
     if (!drug) {
         featuredCard.classList.remove("active");
+        if (featAlert) {
+            featAlert.textContent = "";
+            featAlert.classList.remove("active");
+        }
         return;
     }
-    document.getElementById("featName").textContent = drug.name;
+
+    const brandStr = getActiveBrandString(drug);
+    document.getElementById("featName").textContent = brandStr || drug.genericName;
+
+    if (featSpec) {
+        if (drug.spec) {
+            featSpec.textContent = drug.spec;
+            featSpec.style.display = "inline-block";
+        } else {
+            featSpec.textContent = "";
+            featSpec.style.display = "none";
+        }
+    }
+
+    if (featGeneric) {
+        if (brandStr && brandStr.toLowerCase() !== (drug.genericName || "").toLowerCase()) {
+            featGeneric.textContent = drug.genericName;
+            featGeneric.style.display = "block";
+        } else {
+            featGeneric.textContent = "";
+            featGeneric.style.display = "none";
+        }
+    }
+
+    if (featAlert) {
+        if (drug.infusionWarning) {
+            featAlert.textContent = drug.infusionWarning;
+            featAlert.classList.add("active");
+        } else {
+            featAlert.textContent = "";
+            featAlert.classList.remove("active");
+        }
+    }
+
     document.getElementById("featRouteContainer").innerHTML = getRouteBadge(drug.route);
     document.getElementById("featStat").innerHTML = drug.stat ? drug.stat.replace(/\n/g, '<br>') : "—";
     document.getElementById("featNorm").innerHTML = drug.norm ? drug.norm.replace(/\n/g, '<br>') : "—";
@@ -1612,24 +1913,30 @@ function renderTable() {
             return;
         }
 
-        const filteredDrugs = cat.drugs.filter(d => {
-            // If user has locked a specific drug, ONLY display this drug!
+        const matchedRows = [];
+        cat.drugs.forEach(d => {
             if (selectedDrugName) {
-                return d.name === selectedDrugName;
+                if (d.name === selectedDrugName) {
+                    matchedRows.push({ drug: d, matchedAlias: null });
+                }
+                return;
             }
-
-            const matchesSearch = !term || d.searchIndex.includes(term);
             const matchesRoute = (currentRoute === "ALL") || d.route.includes(currentRoute);
-            return matchesSearch && matchesRoute;
+            if (!matchesRoute) return;
+
+            const searchRes = matchesSearchTerm(d, term);
+            if (searchRes.matched) {
+                matchedRows.push({ drug: d, matchedAlias: searchRes.matchedAlias });
+            }
         });
 
-        if (filteredDrugs.length > 0) {
+        if (matchedRows.length > 0) {
             const catTr = document.createElement("tr");
             catTr.className = "category-row";
             catTr.innerHTML = `<td colspan="2">【${cat.category}】</td>`;
             tableBody.appendChild(catTr);
 
-            filteredDrugs.forEach(d => {
+            matchedRows.forEach(({ drug: d, matchedAlias }) => {
                 totalMatches++;
                 const tr = document.createElement("tr");
                 tr.className = "drug-row";
@@ -1637,17 +1944,32 @@ function renderTable() {
                     tr.classList.add("selected-row");
                 }
                 tr.setAttribute("data-drug-name", d.name);
-                
-                // Safe RegExp highlight
-                let displayName = d.name;
-                if (term && !selectedDrugName) {
-                    const escaped = escapeRegExp(term);
-                    const regex = new RegExp(`(${escaped})`, "gi");
-                    displayName = displayName.replace(regex, `<span class="highlight-match">$1</span>`);
+
+                const brandStr = getActiveBrandString(d);
+                const mainTitleRaw = brandStr || d.genericName;
+                const activeHighlightTerm = (term && !selectedDrugName) ? term : "";
+                const mainTitleHtml = highlightSearchMatch(mainTitleRaw, activeHighlightTerm);
+                const specHtml = d.spec ? `<span class="drug-spec-pill">${escapeHtml(d.spec)}</span>` : "";
+
+                let genericSubHtml = "";
+                if (brandStr && brandStr.toLowerCase() !== (d.genericName || "").toLowerCase()) {
+                    genericSubHtml = `<div class="drug-generic-sub">${highlightSearchMatch(d.genericName, activeHighlightTerm)}</div>`;
+                }
+
+                let aliasHintHtml = "";
+                if (matchedAlias && !selectedDrugName && term) {
+                    aliasHintHtml = `<div class="drug-alias-hint">舊名：${highlightSearchMatch(matchedAlias, activeHighlightTerm)}</div>`;
                 }
 
                 tr.innerHTML = `
-                    <td class="drug-name" style="padding-left: 18px;">${displayName}</td>
+                    <td class="drug-name" style="padding-left: 18px;">
+                        <div class="drug-title-main">
+                            <span class="drug-brand-text">${mainTitleHtml}</span>
+                            ${specHtml}
+                        </div>
+                        ${genericSubHtml}
+                        ${aliasHintHtml}
+                    </td>
                     <td style="text-align:center;">${getRouteBadge(d.route)}</td>
                 `;
 
@@ -1662,11 +1984,18 @@ function renderTable() {
     });
 
     const tableResponsive = document.querySelector(".table-responsive");
+    const statusTip = document.querySelector(".status-tip");
     if (selectedDrugName) {
         if (tableResponsive) tableResponsive.classList.add("is-shrink");
-        resultCount.innerHTML = `已鎖定顯示：<strong>${selectedDrugName}</strong>（共 1 種品項，點「↺ 顯示全部」可還原完整清單）`;
+        if (statusTip) statusTip.style.display = "none";
+        const lockedDrug = flatDrugList.find(item => item.name === selectedDrugName);
+        const lockedLabel = lockedDrug
+            ? (getActiveBrandString(lockedDrug) || lockedDrug.genericName) + (lockedDrug.spec ? ` ${lockedDrug.spec}` : "")
+            : selectedDrugName;
+        resultCount.innerHTML = `已鎖定：<strong>${escapeHtml(lockedLabel)}</strong>（點「↺ 顯示全部」還原）`;
     } else {
         if (tableResponsive) tableResponsive.classList.remove("is-shrink");
+        if (statusTip) statusTip.style.display = "";
         resultCount.textContent = `共符合 ${totalMatches} 種抗生素品項`;
     }
 }
@@ -1681,28 +2010,12 @@ function selectDrug(drug) {
     renderTable();
 }
 
-// 1. Search input event
-searchInput.addEventListener("input", (e) => {
+// 1. Search input event: filter table first without auto-opening featured card
+searchInput.addEventListener("input", () => {
     selectedDrugName = null; // typing un-isolates single selection
-    const term = e.target.value.trim().toLowerCase();
-
-    const matched = flatDrugList.filter(d => {
-        const matchesSearch = !term || d.searchIndex.includes(term);
-        const matchesCat = (currentCategory === "ALL") || (d.category === currentCategory);
-        const matchesRoute = (currentRoute === "ALL") || d.route.includes(currentRoute);
-        return matchesSearch && matchesCat && matchesRoute;
-    });
-
-    if (term && matched.length > 0) {
-        updateFeaturedCard(matched[0]);
-        if (brandSelect) brandSelect.value = matched[0].name;
-        if (genericSelect) genericSelect.value = matched[0].name;
-    } else {
-        updateFeaturedCard(null);
-        if (brandSelect) brandSelect.value = "";
-        if (genericSelect) genericSelect.value = "";
-    }
-
+    updateFeaturedCard(null);
+    if (brandSelect) brandSelect.value = "";
+    if (genericSelect) genericSelect.value = "";
     renderTable();
 });
 
@@ -1712,10 +2025,9 @@ searchInput.addEventListener("keydown", (e) => {
         const term = searchInput.value.trim().toLowerCase();
         if (term) {
             const matched = flatDrugList.filter(d => {
-                const matchesSearch = !term || d.searchIndex.includes(term);
-                const matchesCat = (currentCategory === "ALL") || (d.category === currentCategory);
                 const matchesRoute = (currentRoute === "ALL") || d.route.includes(currentRoute);
-                return matchesSearch && matchesCat && matchesRoute;
+                const matchesCat = (currentCategory === "ALL") || (d.category === currentCategory);
+                return matchesCat && matchesRoute && matchesSearchTerm(d, term).matched;
             });
             if (matched.length > 0) {
                 selectDrug(matched[0]);
@@ -1873,10 +2185,12 @@ if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.
 }
 
 // Register Service Worker
+let swReg = null;
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
             .then(reg => {
+                swReg = reg;
                 console.log('PWA ServiceWorker registered:', reg.scope);
             })
             .catch(err => {
@@ -1884,6 +2198,203 @@ if ('serviceWorker' in navigator) {
             });
     });
 }
+
+// Pull-to-Refresh (Network-First check with 4 anti-accidental-touch protections)
+(function initPullToRefresh() {
+    const ptrIndicator = document.getElementById("ptrIndicator");
+    const ptrContent = document.getElementById("ptrContent");
+    if (!ptrIndicator || !ptrContent) return;
+
+    const JITTER_TOLERANCE = 10;
+    const PREVENT_DEFAULT_THRESHOLD = 14;
+    const TRIGGER_THRESHOLD = 95;
+    const MAX_PULL_OFFSET = 52;
+    const NETWORK_TIMEOUT_MS = 4000;
+    const OFFLINE_HIDE_MS = 1800;
+
+    let isTracking = false;
+    let isRefreshing = false;
+    let gestureLock = null; // null | 'vertical' | 'cancel'
+    let startX = 0;
+    let startY = 0;
+    let pullDistance = 0;
+    let offlineTimer = null;
+
+    function isAtTopOfScrollChain(target) {
+        if ((window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0) > 0) {
+            return false;
+        }
+        let el = target && target.nodeType === 1 ? target : null;
+        while (el && el !== document.body && el !== document.documentElement) {
+            if (el.scrollTop > 0) return false;
+            el = el.parentElement;
+        }
+        return true;
+    }
+
+    function isInteractiveOrModalOpen(target) {
+        const modal = document.getElementById("pwaModal");
+        if (modal && getComputedStyle(modal).display !== "none") {
+            return true;
+        }
+        if (target && typeof target.closest === "function") {
+            if (target.closest("input, select, textarea, button, a, label")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function hideIndicator() {
+        ptrIndicator.classList.remove("visible", "ready", "loading", "offline");
+        ptrIndicator.style.transform = "translate(-50%, -140%)";
+    }
+
+    function showIndicator(text, extraClass, progressRatio) {
+        ptrIndicator.textContent = text;
+        ptrIndicator.classList.remove("ready", "loading", "offline");
+        ptrIndicator.classList.add("visible");
+        if (extraClass) ptrIndicator.classList.add(extraClass);
+        const yPct = progressRatio !== undefined
+            ? -140 + Math.min(1, Math.max(0, progressRatio)) * 140
+            : 0;
+        ptrIndicator.style.transform = `translate(-50%, ${yPct.toFixed(1)}%)`;
+    }
+
+    function resetDragVisuals() {
+        ptrContent.style.transition = "transform 0.28s cubic-bezier(0.22, 1, 0.36, 1)";
+        ptrContent.style.transform = "";
+        isTracking = false;
+        gestureLock = null;
+        pullDistance = 0;
+    }
+
+    async function performNetworkCheckAndUpdate() {
+        isRefreshing = true;
+        if (offlineTimer) {
+            clearTimeout(offlineTimer);
+            offlineTimer = null;
+        }
+        showIndicator("檢查更新中...", "loading");
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
+
+        try {
+            const response = await fetch(location.href, {
+                cache: "no-store",
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            if (!response.ok) {
+                throw new Error("HTTP " + response.status);
+            }
+            if (swReg && typeof swReg.update === "function") {
+                await swReg.update().catch(() => {});
+            }
+            location.reload();
+        } catch (err) {
+            clearTimeout(timeoutId);
+            showIndicator("目前離線，已使用本機資料", "offline");
+            offlineTimer = setTimeout(() => {
+                hideIndicator();
+                isRefreshing = false;
+            }, OFFLINE_HIDE_MS);
+        }
+    }
+
+    document.addEventListener("touchstart", (e) => {
+        if (isRefreshing) return;
+        // Protection (1): single touch & top of page
+        if (e.touches.length !== 1) {
+            isTracking = false;
+            return;
+        }
+        // Protection (2): ignore form controls / buttons / links / open modal
+        if (isInteractiveOrModalOpen(e.target)) {
+            isTracking = false;
+            return;
+        }
+        if (!isAtTopOfScrollChain(e.target)) {
+            isTracking = false;
+            return;
+        }
+
+        const touch = e.touches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+        isTracking = true;
+        gestureLock = null;
+        pullDistance = 0;
+    }, { passive: true });
+
+    document.addEventListener("touchmove", (e) => {
+        if (!isTracking || isRefreshing) return;
+        if (e.touches.length !== 1) {
+            resetDragVisuals();
+            hideIndicator();
+            return;
+        }
+
+        const touch = e.touches[0];
+        const dx = touch.clientX - startX;
+        const dy = touch.clientY - startY;
+
+        // Protection (3): 10px micro-jitter tolerance before locking vertical pull
+        if (gestureLock === null) {
+            if (Math.abs(dx) < JITTER_TOLERANCE && Math.abs(dy) < JITTER_TOLERANCE) {
+                return;
+            }
+            if (dy > 0 && dy > Math.abs(dx) * 1.2) {
+                gestureLock = "vertical";
+                ptrContent.style.transition = "none";
+            } else {
+                gestureLock = "cancel";
+                isTracking = false;
+                return;
+            }
+        }
+
+        if (gestureLock !== "vertical") return;
+
+        if (dy > PREVENT_DEFAULT_THRESHOLD && e.cancelable) {
+            e.preventDefault();
+        }
+
+        pullDistance = Math.max(0, dy);
+        const dampedOffset = Math.min(MAX_PULL_OFFSET, pullDistance * 0.45);
+        ptrContent.style.transform = `translate3d(0, ${dampedOffset.toFixed(1)}px, 0)`;
+
+        // Protection (4): 95px threshold; pushing back below 95px cancels ready state
+        if (pullDistance >= TRIGGER_THRESHOLD) {
+            showIndicator("↻ 放開立即更新", "ready", 1);
+        } else if (pullDistance > PREVENT_DEFAULT_THRESHOLD) {
+            showIndicator("↓ 繼續下拉以更新", null, pullDistance / TRIGGER_THRESHOLD);
+        } else {
+            hideIndicator();
+        }
+    }, { passive: false });
+
+    document.addEventListener("touchend", () => {
+        if (!isTracking) return;
+        const shouldRefresh = gestureLock === "vertical" && pullDistance >= TRIGGER_THRESHOLD && !isRefreshing;
+        resetDragVisuals();
+
+        if (shouldRefresh) {
+            performNetworkCheckAndUpdate();
+        } else {
+            hideIndicator();
+        }
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", () => {
+        if (!isTracking) return;
+        resetDragVisuals();
+        if (!isRefreshing) {
+            hideIndicator();
+        }
+    }, { passive: true });
+})();
 
 // Initial Setup
 populateCategoryDropdown();
