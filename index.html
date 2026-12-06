@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#1F4E79">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -573,6 +573,7 @@
                 overflow-x: clip;
                 height: auto;
                 overscroll-behavior-y: contain;
+                touch-action: pan-y;
             }
             .container {
                 width: 100%;
@@ -636,6 +637,9 @@
                 max-width: 100% !important;
                 min-width: 100% !important;
             }
+            .search-box-wrapper input {
+                font-size: 16px;
+            }
             .select-wrapper, .select-wrapper.select-cat {
                 flex: 1 1 100% !important;
                 min-width: 100% !important;
@@ -643,6 +647,7 @@
             .select-wrapper select {
                 max-width: 100%;
                 text-overflow: ellipsis;
+                font-size: 16px;
             }
             .filter-buttons {
                 flex-wrap: wrap !important;
@@ -1824,6 +1829,26 @@ function populateCategoryDropdown() {
     });
 }
 
+function formatBrandOptionLabel(drug) {
+    const brandStr = getActiveBrandString(drug);
+    const sameName = brandStr && brandStr.toLowerCase() === (drug.genericName || "").toLowerCase();
+    const base = brandStr
+        ? (sameName ? brandStr : `${brandStr} (${drug.genericName})`)
+        : drug.genericName;
+    const specPart = drug.spec ? ` · ${drug.spec}` : "";
+    return `${base}${specPart} [${drug.route}]`;
+}
+
+function formatGenericOptionLabel(drug) {
+    const brandStr = getActiveBrandString(drug);
+    const sameName = brandStr && brandStr.toLowerCase() === (drug.genericName || "").toLowerCase();
+    const base = brandStr
+        ? (sameName ? drug.genericName : `${drug.genericName} (${brandStr})`)
+        : drug.genericName;
+    const specPart = drug.spec ? ` · ${drug.spec}` : "";
+    return `${base}${specPart} [${drug.route}]`;
+}
+
 // Populate Brand & Generic Dropdowns in A-Z order (filtered by category, route & search term)
 function populateDrugDropdowns(catFilter = "ALL", routeFilter = "ALL", searchTerm = "") {
     const prevBrand = brandSelect ? brandSelect.value : "";
@@ -1838,41 +1863,49 @@ function populateDrugDropdowns(catFilter = "ALL", routeFilter = "ALL", searchTer
     });
 
     // 1. 商品名選單：依商品名 A–Z 排序
-    const brandPlaceholder = term
-        ? `-- 依商品名 (符合 ${filteredDrugs.length} 項) --`
-        : '-- 依商品名 (A–Z 依序排列) --';
+    const brandPlaceholder = !term
+        ? '-- 依商品名 (A–Z 依序排列) --'
+        : (filteredDrugs.length > 0
+            ? `-- 依商品名 (符合 ${filteredDrugs.length} 項) --`
+            : '-- 依商品名 (無符合品項) --');
     brandSelect.innerHTML = `<option value="">${brandPlaceholder}</option>`;
-    const brandList = filteredDrugs.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    const brandList = filteredDrugs.slice().sort((a, b) => formatBrandOptionLabel(a).localeCompare(formatBrandOptionLabel(b), 'en', { sensitivity: 'base' }));
 
     brandList.forEach(d => {
         const opt = document.createElement("option");
         opt.value = d.name;
-        opt.textContent = `${d.name} [${d.route}]`;
+        opt.textContent = formatBrandOptionLabel(d);
         brandSelect.appendChild(opt);
     });
 
     if (prevBrand && Array.from(brandSelect.options).some(o => o.value === prevBrand)) {
         brandSelect.value = prevBrand;
+    } else if (term && brandList.length > 0) {
+        brandSelect.value = brandList[0].name;
     } else {
         brandSelect.value = "";
     }
 
     // 2. 學名選單：依學名 A–Z 排序
-    const genericPlaceholder = term
-        ? `-- 依學名 (符合 ${filteredDrugs.length} 項) --`
-        : '-- 依學名 (A–Z 依序排列) --';
+    const genericPlaceholder = !term
+        ? '-- 依學名 (A–Z 依序排列) --'
+        : (filteredDrugs.length > 0
+            ? `-- 依學名 (符合 ${filteredDrugs.length} 項) --`
+            : '-- 依學名 (無符合品項) --');
     genericSelect.innerHTML = `<option value="">${genericPlaceholder}</option>`;
-    const genericList = filteredDrugs.slice().sort((a, b) => (a.genericFirstName || a.genericName).localeCompare(b.genericFirstName || b.genericName, 'en', { sensitivity: 'base' }));
+    const genericList = filteredDrugs.slice().sort((a, b) => formatGenericOptionLabel(a).localeCompare(formatGenericOptionLabel(b), 'en', { sensitivity: 'base' }));
 
     genericList.forEach(d => {
         const opt = document.createElement("option");
         opt.value = d.name;
-        opt.textContent = `${d.genericFirstName} [${d.route}]`;
+        opt.textContent = formatGenericOptionLabel(d);
         genericSelect.appendChild(opt);
     });
 
     if (prevGeneric && Array.from(genericSelect.options).some(o => o.value === prevGeneric)) {
         genericSelect.value = prevGeneric;
+    } else if (term && genericList.length > 0) {
+        genericSelect.value = genericList[0].name;
     } else {
         genericSelect.value = "";
     }
@@ -2468,6 +2501,10 @@ if ('serviceWorker' in navigator) {
         }
     }, { passive: true });
 })();
+
+// Prevent iOS Safari pinch-zoom / gesture scaling
+document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+document.addEventListener("gesturechange", (e) => e.preventDefault(), { passive: false });
 
 // Initial Setup
 populateCategoryDropdown();
