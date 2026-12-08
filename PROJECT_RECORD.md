@@ -493,5 +493,23 @@ minimalist medical line art icon, rounded square frame, muted teal and gold pale
   3. Service Worker 快取版號升級至 `antibiotics-dose-v0.6.6`，確保終端離線快取立即自動刷新。
   4. 其餘 30+ 種抗生素劑量、搜尋索引、A–Z 下拉快選邏輯 100% 零變動。
 
+---
+
+## 11. Vanlyo、Teicod、Cravit 劑量顯示文字調整 (v0.6.10 - 2026-12-08)
+
+### 11.1 更新內容
+* **Vanlyo（Vancomycin 500mg / IV）**：
+  - `eGFR 10–50`：刪除「(隨 HD 後打)」，改為 `1g QD–Q3D`。
+  - `eGFR < 10`：刪除「或QN、HS」，改為 `500mg Q2–3D (HD：透析後給藥)`。
+* **Teicod（Teicoplanin 200mg / IV）**：
+  - `eGFR < 10`：刪除「或QN、HS」，改為 `5 mg/kg Q2D (HD：透析後給藥)`。
+* **Cravit（Levofloxacin 500mg/750mg / IV/PO）**：
+  - `eGFR < 10`：刪除「或QN、HS」，改為 `500mg Q2D (HD：透析後給藥)`。
+* **安全性與完整性**：
+  1. `index.html` 與 `抗生素劑量調整.html` 同步更新，雙主檔 SHA256 驗證 100% 吻合。
+  2. `antibiotics_database.csv` 與 `抗生素處方劑量總表.csv` 同步更新對應品項。
+  3. Service Worker 快取版號升級至 `antibiotics-dose-v0.6.10`。
+  4. 其餘抗生素劑量數據、搜尋及快選功能 100% 零變動。
+
 
 
