@@ -649,23 +649,31 @@
         }
         .teicod-calc-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
         }
         .teicod-res-card {
             background: #fff;
             border: 1px solid #dbeafe;
-            border-radius: 7px;
+            border-radius: 8px;
             padding: 8px 10px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
         }
-        .teicod-res-card .r-label { font-size: 0.8rem; font-weight: 700; margin-bottom: 3px; }
-        .teicod-res-card.r-load .r-label { color: #1e40af; }
+        .teicod-res-card .r-label { font-size: 0.84rem; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+        .teicod-res-card .r-sub { font-size: 0.78rem; font-weight: normal; }
+        .teicod-res-card.r-load .r-label { color: #475569; }
         .teicod-res-card.r-norm .r-label { color: #166534; }
+        .teicod-res-card.r-mod .r-label { color: #b45309; }
         .teicod-res-card.r-sev .r-label { color: #991b1b; }
-        .teicod-res-card .r-dose { font-size: 1.06rem; font-weight: 800; color: #0f172a; }
+        .teicod-res-card .r-dose { font-size: 1.05rem; font-weight: 800; color: #0f172a; }
+        .teicod-res-card.r-norm .r-dose { color: #1b5e20; }
+        .teicod-res-card.r-mod .r-dose { color: #b76e00; }
+        .teicod-res-card.r-sev .r-dose { color: #b71c1c; }
         .teicod-res-card .r-vial { font-size: 0.85rem; font-weight: 700; color: #2563eb; margin-top: 2px; }
-        .teicod-res-card .r-freq { font-size: 0.78rem; color: #64748b; margin-top: 2px; }
+        .teicod-res-card .r-freq { font-size: 0.8rem; color: #475569; font-weight: 600; margin-top: 3px; line-height: 1.38; }
 
         @media (max-width: 768px) {
             html, body {
@@ -804,14 +812,14 @@
             .teicod-calc-box { padding: 10px 11px; }
             .teicod-calc-grid { grid-template-columns: 1fr; gap: 6px; }
             .teicod-res-card {
-                display: flex;
+                flex-direction: row;
                 align-items: center;
                 justify-content: space-between;
                 text-align: left;
                 padding: 8px 12px;
             }
             .teicod-res-card .r-meta { text-align: left; }
-            .teicod-res-card .r-val-wrap { text-align: right; }
+            .teicod-res-card .r-val-wrap { text-align: right; flex-shrink: 0; margin-left: 8px; }
         }
 
         /* PWA Install Button & Modal */
@@ -1002,8 +1010,8 @@
             <div class="teicod-calc-grid">
                 <div class="teicod-res-card r-load">
                     <div class="r-meta">
-                        <div class="r-label">Loading (10 mg/kg)</div>
-                        <div class="r-freq">Q12H × 3 doses</div>
+                        <div class="r-label">Stat / Loading Dose</div>
+                        <div class="r-freq">10 mg/kg Q12H × 3 doses</div>
                     </div>
                     <div class="r-val-wrap">
                         <div class="r-dose" id="teicodLoadMg">600 mg</div>
@@ -1012,7 +1020,7 @@
                 </div>
                 <div class="teicod-res-card r-norm">
                     <div class="r-meta">
-                        <div class="r-label">eGFR &gt; 30 維持 (5 mg/kg)</div>
+                        <div class="r-label">eGFR &gt; 50 mL/min/1.73m2<br><span class="r-sub">(常規/輕度)</span></div>
                         <div class="r-freq">QD</div>
                     </div>
                     <div class="r-val-wrap">
@@ -1020,10 +1028,20 @@
                         <div class="r-vial" id="teicodNormVial">約 1.5 vial</div>
                     </div>
                 </div>
+                <div class="teicod-res-card r-mod">
+                    <div class="r-meta">
+                        <div class="r-label">eGFR 10–50 mL/min/1.73m2<br><span class="r-sub">(中度減量)</span></div>
+                        <div class="r-freq">QD (&gt;30)<br>Q2D (&lt;30)</div>
+                    </div>
+                    <div class="r-val-wrap">
+                        <div class="r-dose" id="teicodModMg">300 mg</div>
+                        <div class="r-vial" id="teicodModVial">約 1.5 vial</div>
+                    </div>
+                </div>
                 <div class="teicod-res-card r-sev">
                     <div class="r-meta">
-                        <div class="r-label">eGFR &lt; 30 / HD (5 mg/kg)</div>
-                        <div class="r-freq">Q2D（HD：透析後給藥）</div>
+                        <div class="r-label">eGFR &lt; 10 mL/min/1.73m2<br><span class="r-sub">(重度/HD/PD)</span></div>
+                        <div class="r-freq">Q2D<br>(HD：透析後給藥)</div>
                     </div>
                     <div class="r-val-wrap">
                         <div class="r-dose" id="teicodSevMg">300 mg</div>
@@ -2164,12 +2182,14 @@ function calculateTeicodDose() {
     const loadVialEl = document.getElementById("teicodLoadVial");
     const normMgEl = document.getElementById("teicodNormMg");
     const normVialEl = document.getElementById("teicodNormVial");
+    const modMgEl = document.getElementById("teicodModMg");
+    const modVialEl = document.getElementById("teicodModVial");
     const sevMgEl = document.getElementById("teicodSevMg");
     const sevVialEl = document.getElementById("teicodSevVial");
 
     if (!wt || wt <= 0) {
-        [loadMgEl, normMgEl, sevMgEl].forEach(el => { if (el) el.textContent = "—"; });
-        [loadVialEl, normVialEl, sevVialEl].forEach(el => { if (el) el.textContent = "請輸入體重"; });
+        [loadMgEl, normMgEl, modMgEl, sevMgEl].forEach(el => { if (el) el.textContent = "—"; });
+        [loadVialEl, normVialEl, modVialEl, sevVialEl].forEach(el => { if (el) el.textContent = "請輸入體重"; });
         return;
     }
     const loadMg = wt * 10;
@@ -2178,6 +2198,8 @@ function calculateTeicodDose() {
     if (loadVialEl) loadVialEl.textContent = "約 " + fmtTeicodNum(loadMg / 200) + " vial";
     if (normMgEl) normMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
     if (normVialEl) normVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
+    if (modMgEl) modMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
+    if (modVialEl) modVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
     if (sevMgEl) sevMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
     if (sevVialEl) sevVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
 }

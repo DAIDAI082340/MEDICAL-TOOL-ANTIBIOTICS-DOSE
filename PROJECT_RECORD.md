@@ -538,5 +538,19 @@ minimalist medical line art icon, rounded square frame, muted teal and gold pale
 * **響應式設計**：桌機三欄並排、手機直式（≤ 768px）自動切換為左右對齊精簡條列式卡片。
 * **完整性驗證**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，`sw.js` 跳版至 `antibiotics-dose-v0.6.12`，其餘藥物資料與搜尋快選功能 100% 零變動。
 
+---
+
+## 14. Teicod 體重劑量計算機對齊上方 4 欄完整 eGFR 分級 (v0.6.13 - 2026-12-08)
+
+### 14.1 更新內容
+* **4 欄完整對齊**：將計算機結果區塊調整為與上方藥物劑量表 1:1 對應之 4 欄完整分級（`Stat / Loading Dose`、`eGFR > 50`、`eGFR 10–50`、`eGFR < 10`）。
+* **分級與頻次細節**：
+  - `Stat / Loading Dose`：`10 mg/kg Q12H × 3 doses`
+  - `eGFR > 50 mL/min/1.73m2 (常規/輕度)`：`QD`
+  - `eGFR 10–50 mL/min/1.73m2 (中度減量)`：`QD (>30)` 與 `Q2D (<30)` 上下換行呈現
+  - `eGFR < 10 mL/min/1.73m2 (重度/HD/PD)`：`Q2D` 與 `(HD：透析後給藥)` 上下換行呈現
+* **安全性與完整性**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，`sw.js` 跳版至 `antibiotics-dose-v0.6.13`，其餘藥物資料與搜尋快選功能 100% 零變動。
+
+
 
 
