@@ -32,7 +32,7 @@ PD: 1g QD
 "Cephalosporins (頭孢菌素類)","Zavicefta","Ceftazidime/Avibactam","2g/0.5g","IV","—","2g/0.5g Q8H (drip 2h)","1g/0.25g (0.5vial) Q8H (31–50)
 1g/0.25g (0.5vial) Q12H (16–30)","0.75g/0.1875g (0.375vial) QD (6–15)
 0.75g/0.1875g (0.375vial) Q48H (HD)
-(HD：透析後給藥或QN、HS)","【調配抽藥】1 瓶加 10 mL 滅菌水溶勻 (總體積約 12.0 mL，排氣針頭需待完全溶解後才插入)。
+(HD：透析後給藥)","【調配抽藥】1 瓶加 10 mL 滅菌水溶勻 (總體積約 12.0 mL，排氣針頭需待完全溶解後才插入)。
 ★ 減量抽取體積：
 • 抽 6.0 mL = 1000mg/250mg (中度腎不全 16–50)
 • 抽 4.5 mL = 750mg/187.5mg (重度 6–15 或 HD)
@@ -53,14 +53,17 @@ PD: 1g QD
 "Fluoroquinolones (氟喹諾酮類)","Cinolone","Ciprofloxacin","200mg/400mg","IV","200–400mg","400mg Q12H","200mg Q12H 或 400mg QD","400mg QD
 (HD：透析後給藥或QN、HS)","抗綠膿桿菌 Quinolone 主力；黑框警示：肌腱炎/肌腱斷裂、QTc 延長、重症肌無力惡化、中樞神經興奮；HD 僅清除微量 (<10%)。","CEDI27","信東生技","Ciproxin"
 "Fluoroquinolones (氟喹諾酮類)","Suxen","Ciprofloxacin","250mg","PO","250–500mg","500mg Q12H","250mg Q12H","250mg Q12H","口服吸收良好；⚠️ 避免與含金屬多價陽離子 (鈣、鎂、鋁制酸劑、鐵劑) 或牛奶同時服用，需間隔至少 2 小時防形成螯合物失效。","CIPO24","永信藥品","Ciproxin"
-"Fluoroquinolones (氟喹諾酮類)","Cravit","Levofloxacin","500mg/750mg","IV/PO","500–750mg","500–750mg QD","500–750mg Q2D","500mg Q2D (HD：透析後給藥)","呼吸型 Quinolone，高劑量 (750mg) 適用於綠膿桿菌或重症肺炎；主要經腎排泄，腎衰竭需拉長間隔至 Q2D；注意血糖劇烈波動與 QTc 延長。","LEVI02","健亞生技",""
+"Fluoroquinolones (氟喹諾酮類)","Cravit","Levofloxacin","500mg/750mg","IV/PO","500–750mg","500–750mg QD","500–750mg Q2D","500mg Q2D
+(HD：透析後給藥)","呼吸型 Quinolone，高劑量 (750mg) 適用於綠膿桿菌或重症肺炎；主要經腎排泄，腎衰竭需拉長間隔至 Q2D；注意血糖劇烈波動與 QTc 延長。","LEVI02","健亞生技",""
 "Fluoroquinolones (氟喹諾酮類)","Avelox","Moxifloxacin","400mg","IV/PO","400mg","400mg QD","400mg QD","400mg QD
 (HD：透析後給藥或QN、HS)","主要經肝膽代謝，腎衰竭與洗腎病患皆不需調整劑量；⚠️ 尿中原型排泄率低 (<20%)，不可用於治療單純性泌尿道感染 (UTI)；注意 QTc 延長。","AVEO00","Bayer",""
 "Fluoroquinolones (氟喹諾酮類)","Taigexyn","Nemonoxacin","250mg","PO","500mg","500mg QD","500mg QD","500mg QD","新型無氟喹諾酮抗生素 (Non-fluorinated quinolone)，治療社區型肺炎 (CAP)；主要經肝膽及腎臟排泄，輕中重度腎功能不全皆不需調整劑量。","NEMO00","培力藥品",""
-"Glycopeptides & Lipopeptides (糖肽類及抗革蘭氏陽性菌)","Vanlyo","Vancomycin","500mg","IV","500mg–1g (drip > 1h)","1g Q12H","1g QD–Q3D","500mg Q2–3D (HD：透析後給藥)","MRSA 首選一線藥物；⚠️ 每次至少滴注 60–120 分鐘以預防紅人症候群 (Red Man Syndrome)；具腎毒性，常規需監測 Trough 濃度 (15–20 μg/mL)；隨 HD 後給藥。","VANI10","台裕化學","Vancocin"
+"Glycopeptides & Lipopeptides (糖肽類及抗革蘭氏陽性菌)","Vanlyo","Vancomycin","500mg","IV","500mg–1g (drip > 1h)","1g Q12H","1g QD–Q3D","500mg Q2–3D
+(HD：透析後給藥)","MRSA 首選一線藥物；⚠️ 每次至少滴注 60–120 分鐘以預防紅人症候群 (Red Man Syndrome)；具腎毒性，常規需監測 Trough 濃度 (15–20 μg/mL)；隨 HD 後給藥。","VANI10","台裕化學","Vancocin"
 "Glycopeptides & Lipopeptides (糖肽類及抗革蘭氏陽性菌)","Vancover","Vancomycin","125mg","PO","125mg","125mg QID","125mg QID","125mg QID","口服 Vancomycin 腸道吸收極低 (<5%)，僅作用於腸道局部，治療困難梭菌結腸炎 (CDI / 偽膜性腸炎)；全部腎功能分級劑量皆相同 (不需依腎功能調整或透析補充)；重症或猛爆性 CDI 可依醫囑提高至 500mg QID。","VANO00","友霖生技","Vancocin"
 "Glycopeptides & Lipopeptides (糖肽類及抗革蘭氏陽性菌)","Teicod","Teicoplanin","200mg","IV","10 mg/kg Q12H × 3 doses","5 mg/kg QD","5 mg/kg QD (>30)
-5 mg/kg Q2D (<30)","5 mg/kg Q2D (HD：透析後給藥)","糖肽類抗生素；⚠️ 首要關鍵：Loading 需打滿 3 劑 (每 12 小時一劑) 始能迅速達有效血中濃度；半衰期極長 (100–170 小時)，透析不清除，HD 維持 5 mg/kg Q2D。","TEII04","中國化學","Targocid / Teicon"
+5 mg/kg Q2D (<30)","5 mg/kg Q2D
+(HD：透析後給藥)","糖肽類抗生素；⚠️ 首要關鍵：Loading 需打滿 3 劑 (每 12 小時一劑) 始能迅速達有效血中濃度；半衰期極長 (100–170 小時)，透析不清除，HD 維持 5 mg/kg Q2D。","TEII04","中國化學","Targocid / Teicon"
 "Glycopeptides & Lipopeptides (糖肽類及抗革蘭氏陽性菌)","Cubicin","Daptomycin","500mg","IV","6–10 mg/kg (視感染嚴重度/菌血症評估)","6–10 mg/kg QD
 (重症菌血症/心內膜炎: 8–10 mg/kg QD)","CrCl ≥ 30: 6–10 mg/kg QD
 CrCl < 30: 6–10 mg/kg Q48H","6–10 mg/kg Q48H

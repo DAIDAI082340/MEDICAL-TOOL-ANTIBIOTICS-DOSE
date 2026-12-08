@@ -511,5 +511,20 @@ minimalist medical line art icon, rounded square frame, muted teal and gold pale
   3. Service Worker 快取版號升級至 `antibiotics-dose-v0.6.10`。
   4. 其餘抗生素劑量數據、搜尋及快選功能 100% 零變動。
 
+---
+
+## 12. Zavicefta 與 Vanlyo / Teicod / Cravit eGFR < 10 換行排版修正 (v0.6.11 - 2026-12-08)
+
+### 12.1 更新內容
+* **Zavicefta（Ceftazidime/Avibactam 2g/0.5g / IV）**：
+  - `eGFR < 10`：刪除「或QN、HS」，維持三行置中排版，第三行為 `(HD：透析後給藥)`。
+* **Vanlyo、Teicod、Cravit**：
+  - `eGFR < 10`：將 `(HD：透析後給藥)` 移至第二行換行置中顯示，與整體介面視覺一致。
+* **安全性與完整性**：
+  1. `index.html` 與 `抗生素劑量調整.html` 同步更新，雙主檔 SHA256 驗證 100% 吻合。
+  2. `antibiotics_database.csv` 與 `抗生素處方劑量總表.csv` 同步更新。
+  3. Service Worker 快取版號升級至 `antibiotics-dose-v0.6.11`。
+  4. 其餘抗生素劑量數據、搜尋及快選功能 100% 零變動。
+
 
 
