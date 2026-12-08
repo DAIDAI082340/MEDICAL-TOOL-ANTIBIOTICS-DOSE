@@ -526,5 +526,17 @@ minimalist medical line art icon, rounded square frame, muted teal and gold pale
   3. Service Worker 快取版號升級至 `antibiotics-dose-v0.6.11`。
   4. 其餘抗生素劑量數據、搜尋及快選功能 100% 零變動。
 
+---
+
+## 13. Teicod 體重劑量計算機功能上線 (v0.6.12 - 2026-12-08)
+
+### 13.1 功能摘要
+* **顯示時機與位置**：僅於選取 **Teicod（Teicoplanin 200mg）** 時，在單藥精選卡片「📌 臨床備註」下方自動顯示「🧮 Teicod 體重劑量計算機」；切換其他藥物或關閉卡片時自動隱藏。
+* **即時體重換算（200mg / vial）**：
+  - 支援手動輸入病人體重（kg，含手機數字鍵盤 `inputmode="decimal"`）及常用體重快選鈕（`50` / `60` / `70` / `80 kg`）。
+  - 即時列出 Loading Dose（`10 mg/kg Q12H × 3 doses`）、eGFR > 30 維持（`5 mg/kg QD`）、eGFR < 30 / HD 維持（`5 mg/kg Q2D`）之精準劑量 **mg** 與換算 **vial 數**。
+* **響應式設計**：桌機三欄並排、手機直式（≤ 768px）自動切換為左右對齊精簡條列式卡片。
+* **完整性驗證**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，`sw.js` 跳版至 `antibiotics-dose-v0.6.12`，其餘藥物資料與搜尋快選功能 100% 零變動。
+
 
 

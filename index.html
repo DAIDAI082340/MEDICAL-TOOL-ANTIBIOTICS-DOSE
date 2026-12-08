@@ -567,6 +567,106 @@
             overflow-y: auto;
         }
 
+        /* Teicod 體重劑量計算機 */
+        .teicod-calc-box {
+            display: none;
+            margin-top: 10px;
+            background: #f0f7ff;
+            border: 1.5px solid #bfdbfe;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 12px 14px;
+        }
+        .teicod-calc-box.active {
+            display: block;
+        }
+        .teicod-calc-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .teicod-calc-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .teicod-calc-input-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+        .teicod-weight-group {
+            display: inline-flex;
+            align-items: center;
+            background: #fff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 7px;
+            padding: 4px 10px;
+            gap: 6px;
+        }
+        .teicod-weight-group input {
+            width: 68px;
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0f172a;
+            text-align: center;
+            background: transparent;
+        }
+        .teicod-weight-unit {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #475569;
+        }
+        .teicod-quick-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .teicod-quick-btn {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 4px 9px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .teicod-quick-btn:hover, .teicod-quick-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .teicod-calc-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .teicod-res-card {
+            background: #fff;
+            border: 1px solid #dbeafe;
+            border-radius: 7px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .teicod-res-card .r-label { font-size: 0.8rem; font-weight: 700; margin-bottom: 3px; }
+        .teicod-res-card.r-load .r-label { color: #1e40af; }
+        .teicod-res-card.r-norm .r-label { color: #166534; }
+        .teicod-res-card.r-sev .r-label { color: #991b1b; }
+        .teicod-res-card .r-dose { font-size: 1.06rem; font-weight: 800; color: #0f172a; }
+        .teicod-res-card .r-vial { font-size: 0.85rem; font-weight: 700; color: #2563eb; margin-top: 2px; }
+        .teicod-res-card .r-freq { font-size: 0.78rem; color: #64748b; margin-top: 2px; }
+
         @media (max-width: 768px) {
             html, body {
                 overflow-y: auto;
@@ -701,6 +801,17 @@
                 margin-top: 0;
                 gap: 4px;
             }
+            .teicod-calc-box { padding: 10px 11px; }
+            .teicod-calc-grid { grid-template-columns: 1fr; gap: 6px; }
+            .teicod-res-card {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                text-align: left;
+                padding: 8px 12px;
+            }
+            .teicod-res-card .r-meta { text-align: left; }
+            .teicod-res-card .r-val-wrap { text-align: right; }
         }
 
         /* PWA Install Button & Modal */
@@ -869,6 +980,57 @@
         </div>
         <div class="featured-note-box">
             <strong>📌 臨床備註：</strong><span id="featNote" style="white-space: pre-line; display: inline-block; vertical-align: top; margin-top: 1px;">—</span>
+        </div>
+        <!-- Teicod 體重劑量計算機 -->
+        <div id="teicodCalcBox" class="teicod-calc-box">
+            <div class="teicod-calc-header">
+                <div class="teicod-calc-title">🧮 Teicod 體重劑量計算機 <span style="font-size:0.8rem; font-weight:600; color:#475569;">(200mg / vial)</span></div>
+                <div class="teicod-calc-input-row">
+                    <div class="teicod-weight-group">
+                        <span class="teicod-weight-unit">體重</span>
+                        <input type="number" id="teicodWeightInput" inputmode="decimal" min="1" step="0.5" value="60" placeholder="輸入 kg">
+                        <span class="teicod-weight-unit">kg</span>
+                    </div>
+                    <div class="teicod-quick-btns">
+                        <button type="button" class="teicod-quick-btn" data-wt="50">50 kg</button>
+                        <button type="button" class="teicod-quick-btn active" data-wt="60">60 kg</button>
+                        <button type="button" class="teicod-quick-btn" data-wt="70">70 kg</button>
+                        <button type="button" class="teicod-quick-btn" data-wt="80">80 kg</button>
+                    </div>
+                </div>
+            </div>
+            <div class="teicod-calc-grid">
+                <div class="teicod-res-card r-load">
+                    <div class="r-meta">
+                        <div class="r-label">Loading (10 mg/kg)</div>
+                        <div class="r-freq">Q12H × 3 doses</div>
+                    </div>
+                    <div class="r-val-wrap">
+                        <div class="r-dose" id="teicodLoadMg">600 mg</div>
+                        <div class="r-vial" id="teicodLoadVial">約 3 vial</div>
+                    </div>
+                </div>
+                <div class="teicod-res-card r-norm">
+                    <div class="r-meta">
+                        <div class="r-label">eGFR &gt; 30 維持 (5 mg/kg)</div>
+                        <div class="r-freq">QD</div>
+                    </div>
+                    <div class="r-val-wrap">
+                        <div class="r-dose" id="teicodNormMg">300 mg</div>
+                        <div class="r-vial" id="teicodNormVial">約 1.5 vial</div>
+                    </div>
+                </div>
+                <div class="teicod-res-card r-sev">
+                    <div class="r-meta">
+                        <div class="r-label">eGFR &lt; 30 / HD (5 mg/kg)</div>
+                        <div class="r-freq">Q2D（HD：透析後給藥）</div>
+                    </div>
+                    <div class="r-val-wrap">
+                        <div class="r-dose" id="teicodSevMg">300 mg</div>
+                        <div class="r-vial" id="teicodSevVial">約 1.5 vial</div>
+                    </div>
+                </div>
+            </div>
         </div>
 </div>
     </div><!-- /.ptr-content -->
@@ -1975,8 +2137,68 @@ function updateFeaturedCard(drug) {
     document.getElementById("featMod").innerHTML = drug.mod ? drug.mod.replace(/\n/g, '<br>') : "—";
     document.getElementById("featSev").innerHTML = drug.sev ? drug.sev.replace(/\n/g, '<br>') : "—";
     document.getElementById("featNote").innerHTML = drug.note ? drug.note.replace(/\n/g, '<br>') : "無特別備註";
+
+    const teicodCalcBox = document.getElementById("teicodCalcBox");
+    if (teicodCalcBox) {
+        const isTeicod = (drug.genericName || "").toLowerCase().includes("teicoplanin");
+        if (isTeicod) {
+            teicodCalcBox.classList.add("active");
+            calculateTeicodDose();
+        } else {
+            teicodCalcBox.classList.remove("active");
+        }
+    }
+
     featuredCard.classList.add("active");
 }
+
+// Teicod Weight-based Dose Calculator
+function fmtTeicodNum(val) {
+    return parseFloat(val.toFixed(2)).toString();
+}
+function calculateTeicodDose() {
+    const wtEl = document.getElementById("teicodWeightInput");
+    if (!wtEl) return;
+    const wt = parseFloat(wtEl.value);
+    const loadMgEl = document.getElementById("teicodLoadMg");
+    const loadVialEl = document.getElementById("teicodLoadVial");
+    const normMgEl = document.getElementById("teicodNormMg");
+    const normVialEl = document.getElementById("teicodNormVial");
+    const sevMgEl = document.getElementById("teicodSevMg");
+    const sevVialEl = document.getElementById("teicodSevVial");
+
+    if (!wt || wt <= 0) {
+        [loadMgEl, normMgEl, sevMgEl].forEach(el => { if (el) el.textContent = "—"; });
+        [loadVialEl, normVialEl, sevVialEl].forEach(el => { if (el) el.textContent = "請輸入體重"; });
+        return;
+    }
+    const loadMg = wt * 10;
+    const maintMg = wt * 5;
+    if (loadMgEl) loadMgEl.textContent = fmtTeicodNum(loadMg) + " mg";
+    if (loadVialEl) loadVialEl.textContent = "約 " + fmtTeicodNum(loadMg / 200) + " vial";
+    if (normMgEl) normMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
+    if (normVialEl) normVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
+    if (sevMgEl) sevMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
+    if (sevVialEl) sevVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
+}
+(function initTeicodCalc() {
+    const wtEl = document.getElementById("teicodWeightInput");
+    const quickBtns = document.querySelectorAll(".teicod-quick-btn");
+    if (!wtEl) return;
+    wtEl.addEventListener("input", () => {
+        const cur = parseFloat(wtEl.value);
+        quickBtns.forEach(b => b.classList.toggle("active", parseFloat(b.dataset.wt) === cur));
+        calculateTeicodDose();
+    });
+    quickBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const w = parseFloat(btn.dataset.wt);
+            wtEl.value = w;
+            quickBtns.forEach(b => b.classList.toggle("active", b === btn));
+            calculateTeicodDose();
+        });
+    });
+})();
 
 // Render Table: when selectedDrugName is present, ONLY render that selected drug!
 function renderTable() {
