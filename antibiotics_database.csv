@@ -5,7 +5,7 @@
 (HD：透析後給藥或QN、HS)","口服廣效青黴素；主要經腎排泄，中重度腎衰竭需拉長給藥間隔至 Q12H 或 QD；HD 透析後建議補充 500mg。","AMXO13","榮民製藥","Amolin"
 "Penicillins & β-Lactam / Inhibitor Combinations","Curam","Amoxicillin/Clavulanate","500/125mg","PO","1#","1# TID","1# BID","1# QD
 (HD：透析後給藥或QN、HS)","Amoxicillin/Clavulanate；建議隨餐服用以減輕胃腸道不適；主要經腎排泄，重度腎功能不全需拉長給藥間隔。","CURO00","SANDOZ","Augmentin"
-"Penicillins & β-Lactam / Inhibitor Combinations","Anbicyn","Amoxicillin/Clavulanate","600mg","IV","1.2g","1.2g Q8H","1.2g Q12H (10–50)","0.6g Q12H (<10 或 HD)","廣效 β-lactam/BLI 複合劑針劑；主要經腎排泄，HD 透析後建議補充劑量；注意高劑量腹瀉與肝功能指數監測。","AUGI02","中國化學","Augmentin"
+"Penicillins & β-Lactam / Inhibitor Combinations","Anbicyn","Amoxicillin/Clavulanate","600mg","IV","1.2g","1.2g Q8H","1.2g Q12H (10–50)","0.6g Q12H","廣效 β-lactam/BLI 複合劑針劑；主要經腎排泄，HD 透析後建議補充劑量；注意高劑量腹瀉與肝功能指數監測。","AUGI02","中國化學","Augmentin"
 "Penicillins & β-Lactam / Inhibitor Combinations","Tapimycin","Piperacillin/Tazobactam","2.25g","IV","2.25g–4.5g","4.5g Q6H","2.25g Q6H","2.25g Q8H","抗綠膿桿菌廣效青黴素；HD 透析約清除 30–50%，透析日建議於每次 HD 結束後補充 2.25g；注意出血傾向與鈉蓄積。","PIPI07","永信藥品","Tazocin"
 "Penicillins & β-Lactam / Inhibitor Combinations","Sulampi","Ampicillin/Sulbactam","3g/1.5g","IV","3g","3g Q6H","3g Q8–12H","3g QD
 (HD：透析後給藥或QN、HS)","廣效 β-lactam/BLI 複合劑；主要由腎排泄，HD 透析後建議補充 1.5g；中重度腎不全需依 GFR 顯著拉長間隔。","AMPI21","政德製藥","Ansullina / Unasyn"
@@ -67,7 +67,7 @@ PD: 1g QD
 "Glycopeptides & Lipopeptides (糖肽類及抗革蘭氏陽性菌)","Cubicin","Daptomycin","500mg","IV","6–10 mg/kg (視感染嚴重度/菌血症評估)","6–10 mg/kg QD
 (重症菌血症/心內膜炎: 8–10 mg/kg QD)","CrCl ≥ 30: 6–10 mg/kg QD
 CrCl < 30: 6–10 mg/kg Q48H","6–10 mg/kg Q48H
-(HD：透析後給藥或QN、HS)","【抗革蘭氏陽性菌 / MRSA / VRE】
+(HD：透析後給藥)","【抗革蘭氏陽性菌 / MRSA / VRE】
 常規劑量 6–10 mg/kg QD，洗腎病患 Q48H 給藥 (每次 HD 透析結束後補充)。
 ⚠️ 臨床監測要點：
 • 每 3–5 天追蹤 Blood Culture (B/C) 評估療效
@@ -78,9 +78,9 @@ CrCl < 30: 6–10 mg/kg Q48H","6–10 mg/kg Q48H
 30–40: 4mg/kg QD
 20–30: 7.5mg/kg Q2D
 10–20: 4mg/kg Q2D","3mg/kg Q3D
-(HD：透析後給藥或QN、HS)","⚠️ 具顯著腎毒性與不可逆耳毒性；務必監測 Peak (療效) 與 Trough (毒性)；採高劑量單次延長間隔給藥法，重度腎衰竭需嚴格延長間隔並監測血中濃度。","AMKI14","南光化學","Amikin"
+(HD：透析後給藥)","⚠️ 具顯著腎毒性與不可逆耳毒性；務必監測 Peak (療效) 與 Trough (毒性)；採高劑量單次延長間隔給藥法，重度腎衰竭需嚴格延長間隔並監測血中濃度。","AMKI14","南光化學","Amikin"
 "Aminoglycosides & Polymyxins (氨基糖苷類與多黏菌素)","Gentamycin","Gentamicin","80mg/2ml","IV/IM","2 mg/kg","1.5–2 mg/kg Q8H 或 5–7 mg/kg QD","依 CrCl 延長間隔或依 TDM 調整","2 mg/kg Q48H
-(HD：透析後給藥或QN、HS)","Aminoglycoside 類常用抗生素；⚠️ 具前庭/耳毒性與腎毒性；主要經腎小球濾過排泄，HD 透析約清除 50%，於每次 HD 結束後補充；常規建議監測 Trough 濃度 (<1–2 μg/mL)。","GM-I30","壽元製藥","Garamycin"
+(HD：透析後給藥)","Aminoglycoside 類常用抗生素；⚠️ 具前庭/耳毒性與腎毒性；主要經腎小球濾過排泄，HD 透析約清除 50%，於每次 HD 結束後補充；常規建議監測 Trough 濃度 (<1–2 μg/mL)。","GM-I30","壽元製藥","Garamycin"
 "Aminoglycosides & Polymyxins (氨基糖苷類與多黏菌素)","Colistin","Colistimethate sodium","2MU","IV/INH","Loading:
 >60: 4.5支
 >50: 3.5支
@@ -120,10 +120,8 @@ eGFR < 30 不建議使用","不建議使用 (eGFR < 30)","COVID-19 口服抗病�
 "Other Antibiotics (其他各類抗生素)","Klaricid","Clarithromycin","500mg","PO","—","500mg BID","500mg QD","500mg QD
 (HD：透析後給藥或QN、HS)","巨環類抗生素；主要經肝腎雙重排泄，eGFR < 30 劑量減半 (500mg QD)；⚠️ 強效 CYP3A4 抑制劑，禁與某些 Statin 類 (防橫紋肌溶解) 併用；注意 QTc 延長。","KLAO06","Abbvie",""
 "Other Antibiotics (其他各類抗生素)","Senfihu","Sulfamethoxazole/Trimethoprim","400/80mg","PO/IV","—","2# BID (PO) 或 2–3 amp Q8–12H (IV)","1# BID (15–30)","不建議使用 (<15)","⚠️ TMP 抑制腎小管分泌肌酸酐 (假性 Scr 上昇) 並抑制鉀排泄，高血鉀高風險族群需密切監測；eGFR < 15 禁忌使用；長期需監測血球計數。","BAKO06","瑞士藥廠","Baktar"
-"Other Antibiotics (其他各類抗生素)","SABS","Metronidazole","500mg","IV","500mg","500mg Q6H","500mg Q6H","500mg Q12H
-(HD：透析後給藥或QN、HS)","厭氧菌感染專用；主要經肝代謝，重度腎衰竭減為 Q12H；服藥期間與停藥 3 天內嚴禁飲酒 (防雙硫侖反應)；注意長期周邊神經病變。","ANEI05","信東生技","Flagyl"
-"Other Antibiotics (其他各類抗生素)","Tolizole","Metronidazole","250mg","PO","500mg TID","500mg TID","500mg TID","250mg TID 或 500mg BID
-(HD：透析後給藥或QN、HS)","口服厭氧菌感染/阿米巴/滴蟲常用；服藥期間與停藥 3 天內嚴禁飲酒 (防雙硫侖反應)；主要經肝代謝，重度腎衰竭減量至 250mg TID 或 500mg BID。","ANEO08","國嘉製藥","Flagyl"
+"Other Antibiotics (其他各類抗生素)","SABS","Metronidazole","500mg","IV","500mg","500mg Q6H","500mg Q6H","500mg Q12H","厭氧菌感染專用；主要經肝代謝，重度腎衰竭減為 Q12H；服藥期間與停藥 3 天內嚴禁飲酒 (防雙硫侖反應)；注意長期周邊神經病變。","ANEI05","信東生技","Flagyl"
+"Other Antibiotics (其他各類抗生素)","Tolizole","Metronidazole","250mg","PO","500mg TID","500mg TID","500mg TID","250mg TID 或 500mg BID","口服厭氧菌感染/阿米巴/滴蟲常用；服藥期間與停藥 3 天內嚴禁飲酒 (防雙硫侖反應)；主要經肝代謝，重度腎衰竭減量至 250mg TID 或 500mg BID。","ANEO08","國嘉製藥","Flagyl"
 "Other Antibiotics (其他各類抗生素)","Tygacil","Tigecycline","50mg","IV","100mg","50mg Q12H","50mg Q12H","50mg Q12H","主要由肝膽與糞便排泄，腎衰竭與透析不需調整劑量；⚠️ 組織穿透高但血中與尿液濃度低，不適用於單純菌血症 (BSI) 或單純泌尿道感染 (UTI)；常伴隨噁心嘔吐。","TYGI00","Wyeth",""
 "Other Antibiotics (其他各類抗生素)","Monurol","Fosfomycin","3g/2g","PO/IV","3g (PO) / 2g (IV)","PO (單純UTI): 3g x 1 劑
 IV: 2–4g Q6–8H","PO: 3g x 1 劑

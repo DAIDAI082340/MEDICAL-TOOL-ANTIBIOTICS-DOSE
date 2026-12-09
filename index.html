@@ -555,7 +555,7 @@
         .dose-box.c-sev .label { color: #991b1b; }
 
         .featured-note-box {
-            margin-top: 8px;
+            margin-top: 10px;
             font-size: 0.95rem;
             color: #333;
             background: #fff8e1;
@@ -674,6 +674,10 @@
         .teicod-res-card.r-sev .r-dose { color: #b71c1c; }
         .teicod-res-card .r-vial { font-size: 0.85rem; font-weight: 700; color: #2563eb; margin-top: 2px; }
         .teicod-res-card .r-freq { font-size: 0.8rem; color: #475569; font-weight: 600; margin-top: 3px; line-height: 1.38; }
+        .teicod-res-card .r-lines { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+        .teicod-res-card .r-line-item { font-size: 0.82rem; line-height: 1.35; color: #0f172a; }
+        .teicod-res-card .r-line-item strong { font-weight: 800; }
+        .teicod-res-card .r-line-vial { color: #2563eb; font-weight: 700; font-size: 0.78rem; }
 
         @media (max-width: 768px) {
             html, body {
@@ -986,13 +990,10 @@
                 <div class="val dose-severe" id="featSev">—</div>
             </div>
         </div>
-        <div class="featured-note-box">
-            <strong>📌 臨床備註：</strong><span id="featNote" style="white-space: pre-line; display: inline-block; vertical-align: top; margin-top: 1px;">—</span>
-        </div>
-        <!-- Teicod 體重劑量計算機 -->
+        <!-- 通用 mg/kg 體重劑量計算機 (置於臨床備註上方) -->
         <div id="teicodCalcBox" class="teicod-calc-box">
             <div class="teicod-calc-header">
-                <div class="teicod-calc-title">🧮 Teicod 體重劑量計算機 <span style="font-size:0.8rem; font-weight:600; color:#475569;">(200mg / vial)</span></div>
+                <div class="teicod-calc-title" id="weightCalcTitle">🧮 體重劑量計算機 <span id="weightCalcSpec" style="font-size:0.8rem; font-weight:600; color:#475569;">(200mg / vial)</span></div>
                 <div class="teicod-calc-input-row">
                     <div class="teicod-weight-group">
                         <span class="teicod-weight-unit">體重</span>
@@ -1007,48 +1008,10 @@
                     </div>
                 </div>
             </div>
-            <div class="teicod-calc-grid">
-                <div class="teicod-res-card r-load">
-                    <div class="r-meta">
-                        <div class="r-label">Stat / Loading Dose</div>
-                        <div class="r-freq">10 mg/kg Q12H × 3 doses</div>
-                    </div>
-                    <div class="r-val-wrap">
-                        <div class="r-dose" id="teicodLoadMg">600 mg</div>
-                        <div class="r-vial" id="teicodLoadVial">約 3 vial</div>
-                    </div>
-                </div>
-                <div class="teicod-res-card r-norm">
-                    <div class="r-meta">
-                        <div class="r-label">eGFR &gt; 50 mL/min/1.73m2<br><span class="r-sub">(常規/輕度)</span></div>
-                        <div class="r-freq">QD</div>
-                    </div>
-                    <div class="r-val-wrap">
-                        <div class="r-dose" id="teicodNormMg">300 mg</div>
-                        <div class="r-vial" id="teicodNormVial">約 1.5 vial</div>
-                    </div>
-                </div>
-                <div class="teicod-res-card r-mod">
-                    <div class="r-meta">
-                        <div class="r-label">eGFR 10–50 mL/min/1.73m2<br><span class="r-sub">(中度減量)</span></div>
-                        <div class="r-freq">QD (&gt;30)<br>Q2D (&lt;30)</div>
-                    </div>
-                    <div class="r-val-wrap">
-                        <div class="r-dose" id="teicodModMg">300 mg</div>
-                        <div class="r-vial" id="teicodModVial">約 1.5 vial</div>
-                    </div>
-                </div>
-                <div class="teicod-res-card r-sev">
-                    <div class="r-meta">
-                        <div class="r-label">eGFR &lt; 10 mL/min/1.73m2<br><span class="r-sub">(重度/HD/PD)</span></div>
-                        <div class="r-freq">Q2D<br>(HD：透析後給藥)</div>
-                    </div>
-                    <div class="r-val-wrap">
-                        <div class="r-dose" id="teicodSevMg">300 mg</div>
-                        <div class="r-vial" id="teicodSevVial">約 1.5 vial</div>
-                    </div>
-                </div>
-            </div>
+            <div class="teicod-calc-grid" id="weightCalcGrid"></div>
+        </div>
+        <div class="featured-note-box">
+            <strong>📌 臨床備註：</strong><span id="featNote" style="white-space: pre-line; display: inline-block; vertical-align: top; margin-top: 1px;">—</span>
         </div>
 </div>
     </div><!-- /.ptr-content -->
@@ -1156,7 +1119,7 @@ const drugDatabase = [
                 stat: "1.2g",
                 norm: "1.2g Q8H",
                 mod: "1.2g Q12H (10–50)",
-                sev: "0.6g Q12H (<10 或 HD)",
+                sev: "0.6g Q12H",
                 note: "廣效 β-lactam/BLI 複合劑針劑；主要經腎排泄，HD 透析後建議補充劑量；注意高劑量腹瀉與肝功能指數監測。"
             },
             {
@@ -1547,7 +1510,7 @@ const drugDatabase = [
                 stat: "6–10 mg/kg (視感染嚴重度/菌血症評估)",
                 norm: "6–10 mg/kg QD\n(重症菌血症/心內膜炎: 8–10 mg/kg QD)",
                 mod: "CrCl ≥ 30: 6–10 mg/kg QD\nCrCl < 30: 6–10 mg/kg Q48H",
-                sev: "6–10 mg/kg Q48H\n(HD：透析後給藥或QN、HS)",
+                sev: "6–10 mg/kg Q48H\n(HD：透析後給藥)",
                 note: "【抗革蘭氏陽性菌 / MRSA / VRE】\n常規劑量 6–10 mg/kg QD，洗腎病患 Q48H 給藥 (每次 HD 透析結束後補充)。\n⚠️ 臨床監測要點：\n• 每 3–5 天追蹤 Blood Culture (B/C) 評估療效\n• 每 7 天定期監測 CPK (肌酸激酶，防橫紋肌溶解/肌病變，若 CPK > 1000 有症狀或 > 2000 無症狀應停藥)\n⚠️ 本藥會被肺表面活性劑去活化，絕對不可用於治療肺炎！"
             }
         ]
@@ -1566,7 +1529,7 @@ const drugDatabase = [
                 stat: "—",
                 norm: ">80: 15mg/kg QD\n60–80: 12mg/kg QD",
                 mod: "40–60: 7.5mg/kg QD\n30–40: 4mg/kg QD\n20–30: 7.5mg/kg Q2D\n10–20: 4mg/kg Q2D",
-                sev: "3mg/kg Q3D\n(HD：透析後給藥或QN、HS)",
+                sev: "3mg/kg Q3D\n(HD：透析後給藥)",
                 note: "⚠️ 具顯著腎毒性與不可逆耳毒性；務必監測 Peak (療效) 與 Trough (毒性)；採高劑量單次延長間隔給藥法，重度腎衰竭需嚴格延長間隔並監測血中濃度。"
             },
             {
@@ -1580,7 +1543,7 @@ const drugDatabase = [
                 stat: "2 mg/kg",
                 norm: "1.5–2 mg/kg Q8H 或 5–7 mg/kg QD",
                 mod: "依 CrCl 延長間隔或依 TDM 調整",
-                sev: "2 mg/kg Q48H\n(HD：透析後給藥或QN、HS)",
+                sev: "2 mg/kg Q48H\n(HD：透析後給藥)",
                 note: "Aminoglycoside 類常用抗生素；⚠️ 具前庭/耳毒性與腎毒性；主要經腎小球濾過排泄，HD 透析約清除 50%，於每次 HD 結束後補充；常規建議監測 Trough 濃度 (<1–2 μg/mL)。"
             },
             {
@@ -1789,7 +1752,7 @@ const drugDatabase = [
                 stat: "500mg",
                 norm: "500mg Q6H",
                 mod: "500mg Q6H",
-                sev: "500mg Q12H\n(HD：透析後給藥或QN、HS)",
+                sev: "500mg Q12H",
                 note: "厭氧菌感染專用；主要經肝代謝，重度腎衰竭減為 Q12H；服藥期間與停藥 3 天內嚴禁飲酒 (防雙硫侖反應)；注意長期周邊神經病變。"
             },
             {
@@ -1803,7 +1766,7 @@ const drugDatabase = [
                 stat: "500mg TID",
                 norm: "500mg TID",
                 mod: "500mg TID",
-                sev: "250mg TID 或 500mg BID\n(HD：透析後給藥或QN、HS)",
+                sev: "250mg TID 或 500mg BID",
                 note: "口服厭氧菌感染/阿米巴/滴蟲常用；服藥期間與停藥 3 天內嚴禁飲酒 (防雙硫侖反應)；主要經肝代謝，重度腎衰竭減量至 250mg TID 或 500mg BID。"
             },
             {
@@ -2158,8 +2121,8 @@ function updateFeaturedCard(drug) {
 
     const teicodCalcBox = document.getElementById("teicodCalcBox");
     if (teicodCalcBox) {
-        const isTeicod = (drug.genericName || "").toLowerCase().includes("teicoplanin");
-        if (isTeicod) {
+        activeWeightCalcKey = getWeightCalcKey(drug);
+        if (activeWeightCalcKey) {
             teicodCalcBox.classList.add("active");
             calculateTeicodDose();
         } else {
@@ -2170,38 +2133,129 @@ function updateFeaturedCard(drug) {
     featuredCard.classList.add("active");
 }
 
-// Teicod Weight-based Dose Calculator
+// Unified mg/kg Weight-based Dose Calculator (Teicod, Cubicin, Amikacin, Gentamycin, Voriconazole, Zovirax)
+let activeWeightCalcKey = null;
 function fmtTeicodNum(val) {
     return parseFloat(val.toFixed(2)).toString();
 }
-function calculateTeicodDose() {
-    const wtEl = document.getElementById("teicodWeightInput");
-    if (!wtEl) return;
-    const wt = parseFloat(wtEl.value);
-    const loadMgEl = document.getElementById("teicodLoadMg");
-    const loadVialEl = document.getElementById("teicodLoadVial");
-    const normMgEl = document.getElementById("teicodNormMg");
-    const normVialEl = document.getElementById("teicodNormVial");
-    const modMgEl = document.getElementById("teicodModMg");
-    const modVialEl = document.getElementById("teicodModVial");
-    const sevMgEl = document.getElementById("teicodSevMg");
-    const sevVialEl = document.getElementById("teicodSevVial");
-
-    if (!wt || wt <= 0) {
-        [loadMgEl, normMgEl, modMgEl, sevMgEl].forEach(el => { if (el) el.textContent = "—"; });
-        [loadVialEl, normVialEl, modVialEl, sevVialEl].forEach(el => { if (el) el.textContent = "請輸入體重"; });
-        return;
+function fmtRange(wt, minRate, maxRate, vialMg, unitLabel = "vial") {
+    if (!wt || wt <= 0) return { mg: "—", unit: "請輸入體重" };
+    if (minRate === maxRate) {
+        const mg = wt * minRate;
+        const unit = vialMg ? `約 ${fmtTeicodNum(mg / vialMg)} ${unitLabel}` : "";
+        return { mg: `${fmtTeicodNum(mg)} mg`, unit };
     }
-    const loadMg = wt * 10;
-    const maintMg = wt * 5;
-    if (loadMgEl) loadMgEl.textContent = fmtTeicodNum(loadMg) + " mg";
-    if (loadVialEl) loadVialEl.textContent = "約 " + fmtTeicodNum(loadMg / 200) + " vial";
-    if (normMgEl) normMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
-    if (normVialEl) normVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
-    if (modMgEl) modMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
-    if (modVialEl) modVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
-    if (sevMgEl) sevMgEl.textContent = fmtTeicodNum(maintMg) + " mg";
-    if (sevVialEl) sevVialEl.textContent = "約 " + fmtTeicodNum(maintMg / 200) + " vial";
+    const mg1 = wt * minRate, mg2 = wt * maxRate;
+    const unit = vialMg ? `約 ${fmtTeicodNum(mg1 / vialMg)}–${fmtTeicodNum(mg2 / vialMg)} ${unitLabel}` : "";
+    return { mg: `${fmtTeicodNum(mg1)}–${fmtTeicodNum(mg2)} mg`, unit };
+}
+const WEIGHT_CALC_CONFIG = {
+    teicoplanin: {
+        title: "🧮 Teicod 體重劑量計算機",
+        spec: "(200mg / vial)",
+        cols: [
+            { cls: "r-load", label: "Stat / Loading Dose", freq: "10 mg/kg Q12H × 3 doses", calc: wt => fmtRange(wt, 10, 10, 200) },
+            { cls: "r-norm", label: "eGFR > 50 mL/min/1.73m2", sub: "(常規/輕度)", freq: "QD", calc: wt => fmtRange(wt, 5, 5, 200) },
+            { cls: "r-mod", label: "eGFR 10–50 mL/min/1.73m2", sub: "(中度減量)", freq: "QD (>30)<br>Q2D (<30)", calc: wt => fmtRange(wt, 5, 5, 200) },
+            { cls: "r-sev", label: "eGFR < 10 mL/min/1.73m2", sub: "(重度/HD/PD)", freq: "Q2D<br>(HD：透析後給藥)", calc: wt => fmtRange(wt, 5, 5, 200) }
+        ]
+    },
+    daptomycin: {
+        title: "🧮 Cubicin 體重劑量計算機",
+        spec: "(500mg / vial)",
+        cols: [
+            { cls: "r-load", label: "Stat / Loading Dose", freq: "6–10 mg/kg", calc: wt => fmtRange(wt, 6, 10, 500) },
+            { cls: "r-norm", label: "eGFR > 50 mL/min/1.73m2", sub: "(常規/輕度)", freq: "QD (重症 8–10)", calc: wt => fmtRange(wt, 6, 10, 500) },
+            { cls: "r-mod", label: "eGFR 10–50 mL/min/1.73m2", sub: "(中度減量)", freq: "CrCl ≥ 30: QD<br>CrCl < 30: Q48H", calc: wt => fmtRange(wt, 6, 10, 500) },
+            { cls: "r-sev", label: "eGFR < 10 mL/min/1.73m2", sub: "(重度/HD/PD)", freq: "Q48H<br>(HD：透析後給藥)", calc: wt => fmtRange(wt, 6, 10, 500) }
+        ]
+    },
+    amikacin: {
+        title: "🧮 Amikacin 體重劑量計算機",
+        spec: "(250mg / vial)",
+        cols: [
+            { cls: "r-load", label: "Stat / Loading Dose", freq: "依 eGFR 分級給藥", calc: () => ({ mg: "—", unit: "" }) },
+            { cls: "r-norm", label: "eGFR > 50 mL/min/1.73m2", sub: "(常規/輕度)", lines: wt => [
+                { prefix: ">80 (15/kg) QD", ...fmtRange(wt, 15, 15, 250) },
+                { prefix: "60–80 (12/kg) QD", ...fmtRange(wt, 12, 12, 250) }
+            ]},
+            { cls: "r-mod", label: "eGFR 10–50 mL/min/1.73m2", sub: "(中度減量)", lines: wt => [
+                { prefix: "40–60 (7.5/kg) QD", ...fmtRange(wt, 7.5, 7.5, 250) },
+                { prefix: "30–40 (4/kg) QD", ...fmtRange(wt, 4, 4, 250) },
+                { prefix: "20–30 (7.5/kg) Q2D", ...fmtRange(wt, 7.5, 7.5, 250) },
+                { prefix: "10–20 (4/kg) Q2D", ...fmtRange(wt, 4, 4, 250) }
+            ]},
+            { cls: "r-sev", label: "eGFR < 10 mL/min/1.73m2", sub: "(重度/HD/PD)", freq: "3 mg/kg Q3D<br>(HD：透析後給藥)", calc: wt => fmtRange(wt, 3, 3, 250) }
+        ]
+    },
+    gentamicin: {
+        title: "🧮 Gentamycin 體重劑量計算機",
+        spec: "(80mg/2ml, 40mg/mL)",
+        cols: [
+            { cls: "r-load", label: "Stat / Loading Dose", freq: "2 mg/kg", calc: wt => fmtRange(wt, 2, 2, 40, "mL") },
+            { cls: "r-norm", label: "eGFR > 50 mL/min/1.73m2", sub: "(常規/輕度)", lines: wt => [
+                { prefix: "傳統 (1.5–2) Q8H", ...fmtRange(wt, 1.5, 2, 40, "mL") },
+                { prefix: "高劑量 (5–7) QD", ...fmtRange(wt, 5, 7, 40, "mL") }
+            ]},
+            { cls: "r-mod", label: "eGFR 10–50 mL/min/1.73m2", sub: "(中度減量)", freq: "參考單次 1.5–2 mg/kg<br>(依 CrCl / TDM 延長間隔)", calc: wt => fmtRange(wt, 1.5, 2, 40, "mL") },
+            { cls: "r-sev", label: "eGFR < 10 mL/min/1.73m2", sub: "(重度/HD/PD)", freq: "2 mg/kg Q48H<br>(HD：透析後給藥)", calc: wt => fmtRange(wt, 2, 2, 40, "mL") }
+        ]
+    },
+    voriconazole: {
+        title: "🧮 Voriconazole (IV) 體重劑量計算機",
+        spec: "(200mg / vial)",
+        cols: [
+            { cls: "r-load", label: "Stat / Loading Dose", freq: "IV: 6 mg/kg Q12H × 2", calc: wt => fmtRange(wt, 6, 6, 200) },
+            { cls: "r-norm", label: "eGFR > 50 mL/min/1.73m2", sub: "(常規/輕度)", freq: "IV: 4 mg/kg Q12H", calc: wt => fmtRange(wt, 4, 4, 200) },
+            { cls: "r-mod", label: "eGFR 10–50 mL/min/1.73m2", sub: "(中度減量)", freq: "CrCl < 50 建議改口服 PO", calc: () => ({ mg: "改 PO", unit: "不依體重計算 IV" }) },
+            { cls: "r-sev", label: "eGFR < 10 mL/min/1.73m2", sub: "(重度/HD/PD)", freq: "建議口服 200mg Q12H", calc: () => ({ mg: "改 PO", unit: "200mg Q12H" }) }
+        ]
+    },
+    acyclovir: {
+        title: "🧮 Zovirax (IV) 體重劑量計算機",
+        spec: "(250mg / vial)",
+        cols: [
+            { cls: "r-load", label: "Stat / Loading Dose", freq: "依腎功能分級給藥", calc: () => ({ mg: "—", unit: "" }) },
+            { cls: "r-norm", label: "eGFR > 50 mL/min/1.73m2", sub: "(常規/輕度)", freq: "500mg Q8H (固定劑量)", calc: () => ({ mg: "500 mg", unit: "2 vial" }) },
+            { cls: "r-mod", label: "eGFR 10–50 mL/min/1.73m2", sub: "(中度減量)", freq: "5–12.5 mg/kg Q12–24H", calc: wt => fmtRange(wt, 5, 12.5, 250) },
+            { cls: "r-sev", label: "eGFR < 10 mL/min/1.73m2", sub: "(重度/HD/PD)", freq: "2.5–6.25 mg/kg QD<br>(HD：透析後給藥或QN、HS)", calc: wt => fmtRange(wt, 2.5, 6.25, 250) }
+        ]
+    }
+};
+function getWeightCalcKey(drug) {
+    const g = (drug && drug.genericName ? drug.genericName : "").toLowerCase();
+    return Object.keys(WEIGHT_CALC_CONFIG).find(k => g.includes(k)) || null;
+}
+function calculateTeicodDose() {
+    const cfg = WEIGHT_CALC_CONFIG[activeWeightCalcKey];
+    const gridEl = document.getElementById("weightCalcGrid");
+    const wtEl = document.getElementById("teicodWeightInput");
+    if (!cfg || !gridEl || !wtEl) return;
+
+    const titleEl = document.getElementById("weightCalcTitle");
+    if (titleEl) {
+        titleEl.innerHTML = `${cfg.title} <span id="weightCalcSpec" style="font-size:0.8rem; font-weight:600; color:#475569;">${cfg.spec}</span>`;
+    }
+    const wt = parseFloat(wtEl.value);
+    gridEl.innerHTML = cfg.cols.map(col => {
+        const subHtml = col.sub ? `<br><span class="r-sub">${col.sub}</span>` : "";
+        let metaHtml = `<div class="r-label">${col.label}${subHtml}</div>`;
+        let valHtml = "";
+        if (col.lines) {
+            if (!wt || wt <= 0) {
+                valHtml = `<div class="r-dose">—</div><div class="r-vial">請輸入體重</div>`;
+            } else {
+                const items = col.lines(wt).map(it => `<div class="r-line-item">${it.prefix}：<strong>${it.mg}</strong> <span class="r-line-vial">(${it.unit})</span></div>`).join("");
+                valHtml = `<div class="r-lines">${items}</div>`;
+            }
+        } else {
+            metaHtml += `<div class="r-freq">${col.freq || ""}</div>`;
+            const res = col.calc(wt);
+            const unitHtml = res.unit ? `<div class="r-vial">${res.unit}</div>` : "";
+            valHtml = `<div class="r-dose">${res.mg}</div>${unitHtml}`;
+        }
+        return `<div class="teicod-res-card ${col.cls}"><div class="r-meta">${metaHtml}</div><div class="r-val-wrap">${valHtml}</div></div>`;
+    }).join("");
 }
 (function initTeicodCalc() {
     const wtEl = document.getElementById("teicodWeightInput");

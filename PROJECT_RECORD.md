@@ -551,6 +551,21 @@ minimalist medical line art icon, rounded square frame, muted teal and gold pale
   - `eGFR < 10 mL/min/1.73m2 (重度/HD/PD)`：`Q2D` 與 `(HD：透析後給藥)` 上下換行呈現
 * **安全性與完整性**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，`sw.js` 跳版至 `antibiotics-dose-v0.6.13`，其餘藥物資料與搜尋快選功能 100% 零變動。
 
+---
+
+## 15. 全 `mg/kg` 藥物計算機擴充、計算機置頂及 `eGFR < 10` 文字統整 (v0.6.14 - 2026-12-09)
+
+### 15.1 更新內容
+* **區塊順序調整**：將「🧮 體重劑量計算機」移至 `4 格劑量表` 下方、`📌 臨床備註` 上方（其餘非 `mg/kg` 藥物自動隱藏計算機，視覺順序維持原樣）。
+* **全 `mg/kg` 藥物計算機支援（共 6 項）**：
+  - 新增支援 **Teicod**（200mg/vial）、**Cubicin**（500mg/vial）、**Amikacin**（250mg/vial）、**Gentamycin**（80mg/2ml）、**Vaway/Vfend (Voriconazole IV)**（200mg/vial）、**Zovirax (Acyclovir IV)**（250mg/vial），皆以 4 欄完整 eGFR 架構即時計算 `mg` 與 `vial`/`mL`。
+* **`eGFR < 10` 顯示文字優化**：
+  - **Cubicin、Amikacin、Gentamycin**：刪除「或QN、HS」，保留換行置中 `(HD：透析後給藥)`。
+  - **SABS、Tolizole**：移除 `(HD：透析後給藥或QN、HS)`，僅保留 `500mg Q12H` 與 `250mg TID 或 500mg BID`。
+  - **Anbicyn**：刪除 `(<10 或 HD)`，僅保留 `0.6g Q12H`。
+* **完整性驗證**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，CSV 資料庫同步更新，`sw.js` 跳版至 `antibiotics-dose-v0.6.14`。
+
+
 
 
 
