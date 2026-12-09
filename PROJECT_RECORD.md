@@ -565,6 +565,15 @@ minimalist medical line art icon, rounded square frame, muted teal and gold pale
   - **Anbicyn**：刪除 `(<10 或 HD)`，僅保留 `0.6g Q12H`。
 * **完整性驗證**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，CSV 資料庫同步更新，`sw.js` 跳版至 `antibiotics-dose-v0.6.14`。
 
+---
+
+## 16. Anbicyn `eGFR 10–50` 顯示文字精簡 (v0.6.15 - 2026-12-09)
+
+### 16.1 更新內容
+* **Anbicyn（Amoxicillin/Clavulanate 600mg, IV）**：`eGFR 10–50` 欄位刪除 `(10–50)`，僅保留 **`1.2g Q12H`**。
+* **安全性與完整性**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，CSV 資料庫同步更新，`sw.js` 跳版至 `antibiotics-dose-v0.6.15`。
+
+
 
 
 
