@@ -114,8 +114,9 @@ PO: 200mg Q12H","CrCl < 50 建議改口服 PO","建議口服 200mg Q12H","抗麴
 "Antivirals (抗病毒藥物)","Paxlovid","Nirmatrelvir/Ritonavir","150/100mg","PO","—","3# BID (300/100mg)","2# BID (30–60 mL/min)
 eGFR < 30 不建議使用","不建議使用 (eGFR < 30)","COVID-19 口服抗病毒藥；中度腎功能不全 (eGFR 30–60) 減為 2# BID (粉紅錠 1 顆 + 白錠 1 顆)；⚠️ eGFR < 30 禁忌使用；Ritonavir 為強效 CYP3A4 抑制劑，交互作用極多！","","Pfizer",""
 "Antivirals (抗病毒藥物)","Eraflu","Oseltamivir","75mg","PO","—","75mg BID","30mg BID (30–60)
-30mg QD (10–30)","HD/PD: 30mg QD
-(HD：透析後給藥或QN、HS)","流感抗病毒藥，發病 48 小時內投藥效果最佳；主要活性代謝物經腎排泄，中重度腎衰竭需減量；HD 透析病患建議於每次透析結束後給予 30mg。","","臺灣東洋","Tamiflu"
+30mg QD (10–30)","30mg Q2D
+HD: 30mg stat，每次HD後 30mg
+PD: 75mg stat × 1 次","流感抗病毒藥，發病 48 小時內投藥效果最佳；主要活性代謝物經腎排泄，中重度腎衰竭需減量；HD 病患首劑 30mg stat 並於每次透析後給予 30mg；調配濃度皆為 10 mg/mL（3 mL = 30 mg）。","","臺灣東洋","Tamiflu"
 "Other Antibiotics (其他各類抗生素)","Clincin","Clindamycin","300mg","IV/PO","300mg","300mg Q6–8H","300mg Q6–8H","300mg Q6–8H","主要由肝臟代謝，腎衰竭及透析皆不需調整劑量；⚠️ 警惕抗生素相關偽膜性腸炎 (C. difficile 結腸炎)；靜脈注射切勿直接快速推注 (Bolus)。","CLEI02","南光化學","Cleocin"
 "Other Antibiotics (其他各類抗生素)","Klaricid","Clarithromycin","500mg","PO","—","500mg BID","500mg QD","500mg QD
 (HD：透析後給藥或QN、HS)","巨環類抗生素；主要經肝腎雙重排泄，eGFR < 30 劑量減半 (500mg QD)；⚠️ 強效 CYP3A4 抑制劑，禁與某些 Statin 類 (防橫紋肌溶解) 併用；注意 QTc 延長。","KLAO06","Abbvie",""

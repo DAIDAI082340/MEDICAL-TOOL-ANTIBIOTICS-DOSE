@@ -554,6 +554,144 @@
         .dose-box.c-mod .label { color: #b45309; }
         .dose-box.c-sev .label { color: #991b1b; }
 
+        .dose-nowrap {
+            display: inline-block;
+            white-space: nowrap;
+            font-size: clamp(0.84rem, 0.96vw, 0.98rem);
+        }
+
+        /* Drug-specific structured renal/RRT dosing table */
+        .renal-extra-box {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .renal-extra-box.active {
+            display: block;
+        }
+
+        .renal-extra-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .renal-extra-desktop {
+            display: block;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #FFFFFF;
+        }
+
+        .renal-extra-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-size: 0.84rem;
+            text-align: left;
+        }
+
+        .renal-extra-table th {
+            position: static;
+            z-index: auto;
+            background: #132F4C;
+            color: #FFFFFF;
+            padding: 7px 8px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+            letter-spacing: normal;
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: none;
+        }
+
+        .renal-extra-table th:last-child {
+            border-right: none;
+        }
+
+        .renal-extra-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #CBD5E1;
+            border-right: 1px solid #CBD5E1;
+            vertical-align: middle;
+            line-height: 1.4;
+            color: #1E293B;
+        }
+
+        .renal-extra-table td:last-child {
+            border-right: none;
+        }
+
+        .renal-extra-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .renal-tone-peach { background: #FDE8D8; }
+        .renal-tone-blue { background: #DCEEFF; }
+        .renal-tone-yellow { background: #FFF3CD; }
+        .renal-tone-green { background: #E2F3E5; }
+
+        .renal-tier-cell {
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .renal-sub-muted {
+            color: #475569;
+            font-size: 0.8rem;
+        }
+
+        .renal-nowrap {
+            white-space: nowrap;
+        }
+
+        .renal-extra-mobile {
+            display: none;
+        }
+
+        .renal-m-card {
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #FFFFFF;
+            font-size: 0.84rem;
+        }
+
+        .renal-m-head {
+            padding: 5px 10px;
+            font-weight: 700;
+            color: #1E293B;
+        }
+
+        .renal-m-body {
+            padding: 7px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .renal-m-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            line-height: 1.4;
+        }
+
+        .renal-m-label {
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        .renal-m-prep {
+            color: #475569;
+            padding-top: 5px;
+            border-top: 1px solid #E2E8F0;
+            line-height: 1.4;
+        }
+
         .featured-note-box {
             margin-top: 10px;
             font-size: 0.95rem;
@@ -824,6 +962,12 @@
             }
             .teicod-res-card .r-meta { text-align: left; }
             .teicod-res-card .r-val-wrap { text-align: right; flex-shrink: 0; margin-left: 8px; }
+            .renal-extra-desktop { display: none; }
+            .renal-extra-mobile {
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+            }
         }
 
         /* PWA Install Button & Modal */
@@ -1010,6 +1154,8 @@
             </div>
             <div class="teicod-calc-grid" id="weightCalcGrid"></div>
         </div>
+        <!-- Drug-specific structured renal/RRT dosing table -->
+        <div id="featExtraTableBox" class="renal-extra-box"></div>
         <div class="featured-note-box">
             <strong>📌 臨床備註：</strong><span id="featNote" style="white-space: pre-line; display: inline-block; vertical-align: top; margin-top: 1px;">—</span>
         </div>
@@ -1690,8 +1836,64 @@ const drugDatabase = [
                 stat: "—",
                 norm: "75mg BID",
                 mod: "30mg BID (30–60)\n30mg QD (10–30)",
-                sev: "HD/PD: 30mg QD\n(HD：透析後給藥或QN、HS)",
-                note: "流感抗病毒藥，發病 48 小時內投藥效果最佳；主要活性代謝物經腎排泄，中重度腎衰竭需減量；HD 透析病患建議於每次透析結束後給予 30mg。"
+                sev: "30mg Q2D\nHD: 30mg stat，每次HD後 30mg\nPD: 75mg stat × 1 次",
+                infusionWarning: "🚨 重要警示：治療（療程 5 天）、預防（療程 10 天），劑量詳見下方附表",
+                renalExtraTable: {
+                    title: "📋 成人腎功能不全 / 腎臟替代治療（治療・預防・調配）",
+                    rows: [
+                        {
+                            tier: "CrCl >30–60",
+                            desktopTier: ["CrCl >30–60"],
+                            tone: "renal-tone-peach",
+                            treat: ["30\u00A0mg BID"],
+                            prev: ["30\u00A0mg QD"],
+                            prep: ["4 cap + 30 mL 水 = 10 mg/mL", "3 mL/dose (30\u00A0mg)"]
+                        },
+                        {
+                            tier: "CrCl >10–30",
+                            desktopTier: ["CrCl >10–30"],
+                            tone: "renal-tone-peach",
+                            treat: ["30\u00A0mg QD"],
+                            prev: ["30\u00A0mg Q2D"],
+                            prep: ["2 cap + 15 mL 水 = 10 mg/mL", "3 mL/dose (30\u00A0mg)"]
+                        },
+                        {
+                            tier: "CrCl ≤ 10 / ESRD 無透析",
+                            desktopTier: ["CrCl ≤ 10", "ESRD 無透析"],
+                            tone: "renal-tone-peach",
+                            treat: ["30\u00A0mg Q2D"],
+                            prev: ["30\u00A0mg QW"],
+                            prep: ["2 cap + 15 mL 水 = 10 mg/mL", "3 mL/dose (30\u00A0mg)"]
+                        },
+                        {
+                            tier: "IHD 成人",
+                            desktopTier: ["IHD 成人"],
+                            tone: "renal-tone-blue",
+                            treat: ["30\u00A0mg stat", "每次 HD 後 30\u00A0mg（≥ 5d）"],
+                            prev: ["30\u00A0mg stat", "每隔 1 次 HD 後 30\u00A0mg"],
+                            prep: ["2 cap + 15 mL 水 = 10 mg/mL", "3 mL/dose (30\u00A0mg)"]
+                        },
+                        {
+                            tier: "CAPD",
+                            desktopTier: ["CAPD"],
+                            tone: "renal-tone-yellow",
+                            treat: ["75\u00A0mg stat ×1"],
+                            prev: ["30\u00A0mg stat", "then 30\u00A0mg QW"],
+                            prevMobile: ["30\u00A0mg stat；", "then 30\u00A0mg QW"],
+                            prep: ["—"]
+                        },
+                        {
+                            tier: "CRRT",
+                            desktopTier: ["CRRT"],
+                            tone: "renal-tone-green",
+                            treat: ["75\u00A0mg QD"],
+                            prev: ["No data"],
+                            prep: ["high-flux", "effluent 20–25 mL/kg/h"],
+                            prepLabel: "備註"
+                        }
+                    ]
+                },
+                note: "流感抗病毒藥，發病 48 小時內投藥效果最佳；主要活性代謝物經腎排泄，中重度腎衰竭需減量；HD 病患首劑 30mg stat 並於每次透析後給予 30mg；調配濃度皆為 10 mg/mL（3 mL = 30 mg）。"
             }
         ]
     },
@@ -2064,6 +2266,81 @@ function getRouteBadge(route) {
     return `<span class="route-badge">${route}</span>`;
 }
 
+function renderRenalExtraTable(extra) {
+    const box = document.getElementById("featExtraTableBox");
+    if (!box) return;
+    if (!extra || !Array.isArray(extra.rows) || extra.rows.length === 0) {
+        box.innerHTML = "";
+        box.classList.remove("active");
+        return;
+    }
+
+    const fmtLines = (lines, muteSecond = false) =>
+        lines.map((line, idx) => {
+            const cls = muteSecond && idx > 0 ? ' class="renal-sub-muted"' : "";
+            return `<div${cls}>${escapeHtml(line)}</div>`;
+        }).join("");
+
+    const desktopRowsHtml = extra.rows.map(row => {
+        const tierHtml = (row.desktopTier || [row.tier]).map(t => `<div>${escapeHtml(t)}</div>`).join("");
+        const treatHtml = fmtLines(row.treat, false);
+        const prevHtml = row.prev.map(p => `<div class="renal-nowrap">${escapeHtml(p)}</div>`).join("");
+        const prepHtml = row.prep.length === 1 && row.prep[0] === "—"
+            ? '<div style="text-align:center;">—</div>'
+            : fmtLines(row.prep, row.prepLabel !== "備註");
+        return `
+            <tr>
+                <td class="renal-tier-cell ${row.tone}">${tierHtml}</td>
+                <td>${treatHtml}</td>
+                <td>${prevHtml}</td>
+                <td>${prepHtml}</td>
+            </tr>
+        `;
+    }).join("");
+
+    const mobileCardsHtml = extra.rows.map(row => {
+        const treatHtml = row.treat.map(t => `<div class="renal-nowrap"><strong>${escapeHtml(t)}</strong></div>`).join("");
+        const prevList = row.prevMobile || row.prev;
+        const prevHtml = prevList.map(p => `<div class="renal-nowrap"><strong>${escapeHtml(p)}</strong></div>`).join("");
+        const hasPrep = !(row.prep.length === 1 && row.prep[0] === "—");
+        const prepLabel = row.prepLabel || "調配";
+        const prepHtml = hasPrep
+            ? `<div class="renal-m-prep"><span class="renal-m-label">${escapeHtml(prepLabel)}：</span>${escapeHtml(row.prep.join("；"))}</div>`
+            : "";
+        return `
+            <div class="renal-m-card">
+                <div class="renal-m-head ${row.tone}">${escapeHtml(row.tier)}</div>
+                <div class="renal-m-body">
+                    <div class="renal-m-grid">
+                        <div><div class="renal-m-label">治療：</div>${treatHtml}</div>
+                        <div><div class="renal-m-label">預防：</div>${prevHtml}</div>
+                    </div>
+                    ${prepHtml}
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    box.innerHTML = `
+        <div class="renal-extra-title">${escapeHtml(extra.title)}</div>
+        <div class="renal-extra-desktop">
+            <table class="renal-extra-table">
+                <thead>
+                    <tr>
+                        <th style="width: 21%;">腎功能/RRT</th>
+                        <th style="width: 26%;">治療</th>
+                        <th style="width: 23%;">預防</th>
+                        <th style="width: 30%;">調配/備註</th>
+                    </tr>
+                </thead>
+                <tbody>${desktopRowsHtml}</tbody>
+            </table>
+        </div>
+        <div class="renal-extra-mobile">${mobileCardsHtml}</div>
+    `;
+    box.classList.add("active");
+}
+
 // Update Top Featured Card
 function updateFeaturedCard(drug) {
     const featAlert = document.getElementById("featAlert");
@@ -2076,6 +2353,7 @@ function updateFeaturedCard(drug) {
             featAlert.textContent = "";
             featAlert.classList.remove("active");
         }
+        renderRenalExtraTable(null);
         return;
     }
 
@@ -2116,8 +2394,24 @@ function updateFeaturedCard(drug) {
     document.getElementById("featStat").innerHTML = drug.stat ? drug.stat.replace(/\n/g, '<br>') : "—";
     document.getElementById("featNorm").innerHTML = drug.norm ? drug.norm.replace(/\n/g, '<br>') : "—";
     document.getElementById("featMod").innerHTML = drug.mod ? drug.mod.replace(/\n/g, '<br>') : "—";
-    document.getElementById("featSev").innerHTML = drug.sev ? drug.sev.replace(/\n/g, '<br>') : "—";
+    const featSevEl = document.getElementById("featSev");
+    if (featSevEl) {
+        if (drug.sev) {
+            featSevEl.innerHTML = drug.sev
+                .split("\n")
+                .map(line => {
+                    const safeLine = escapeHtml(line);
+                    return line.includes("HD: 30mg stat，每次HD後 30mg")
+                        ? `<span class="dose-nowrap">${safeLine}</span>`
+                        : safeLine;
+                })
+                .join("<br>");
+        } else {
+            featSevEl.innerHTML = "—";
+        }
+    }
     document.getElementById("featNote").innerHTML = drug.note ? drug.note.replace(/\n/g, '<br>') : "無特別備註";
+    renderRenalExtraTable(drug.renalExtraTable || null);
 
     const teicodCalcBox = document.getElementById("teicodCalcBox");
     if (teicodCalcBox) {
