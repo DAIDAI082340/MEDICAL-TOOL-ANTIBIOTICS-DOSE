@@ -573,6 +573,18 @@ minimalist medical line art icon, rounded square frame, muted teal and gold pale
 * **Anbicyn（Amoxicillin/Clavulanate 600mg, IV）**：`eGFR 10–50` 欄位刪除 `(10–50)`，僅保留 **`1.2g Q12H`**。
 * **安全性與完整性**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，CSV 資料庫同步更新，`sw.js` 跳版至 `antibiotics-dose-v0.6.15`。
 
+---
+
+## 17. 新增 Ciflogen 與 Burotam 2gm/2gm/Vial 品項 (v0.6.17 - 2026-12-15)
+
+### 17.1 更新內容
+* **Ciflogen（Ciprofloxacin IV, `2mg/ml 200ml/Btl (400mg)`, 瑞士藥廠）**：
+  - 設為主要 `active` 品項，原 `Cinolone`、`Seforce`、`Ciproxin` 轉為 `inactive`（仍可透過搜尋找到）。
+* **Burotam（Cefoperazone/Sulbactam IV, `2gm/2gm/Vial`, 永信藥品）**：
+  - 新增獨立品項與原本 `Zefotam 1000mg/1000mg/Vial` 並存；每瓶總劑量 4g，各腎功能分級（Stat / `>50` / `10–50` / `<10`）皆為 **`4g (1 vial) Q12H`**。
+* **安全性與完整性**：`index.html` 與 `抗生素劑量調整.html` 雙主檔 SHA256 完全一致，CSV 資料庫同步更新，`sw.js` 跳版至 `antibiotics-dose-v0.6.17`。
+
+
 
 
 

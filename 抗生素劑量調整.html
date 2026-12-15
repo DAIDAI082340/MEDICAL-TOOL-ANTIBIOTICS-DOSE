@@ -1434,6 +1434,19 @@ const drugDatabase = [
                 note: "主要經膽汁代謝排泄 (約 75%)，各腎功能分級 (包含透析/洗腎) 劑量皆為 4g (2 vial) Q12H 不需調整；含 N-MTT 側鏈，長期使用宜補充維生素 K 防出血，避免飲酒。"
             },
             {
+                genericName: "Cefoperazone/Sulbactam",
+                spec: "2gm/2gm/Vial",
+                route: "IV",
+                brands: [
+                    { name: "Burotam", status: "active", vendor: "永信藥品" }
+                ],
+                stat: "4g (1 vial)",
+                norm: "4g (1 vial) Q12H",
+                mod: "4g (1 vial) Q12H",
+                sev: "4g (1 vial) Q12H",
+                note: "每瓶含 Cefoperazone 2g + Sulbactam 2g (總劑量 4g/vial)；主要經膽汁代謝排泄 (約 75%)，各腎功能分級 (包含透析/洗腎) 劑量皆為 4g (1 vial) Q12H 不需調整；含 N-MTT 側鏈，長期使用宜補充維生素 K 防出血，避免飲酒。"
+            },
+            {
                 genericName: "Ceftazidime/Avibactam",
                 spec: "2g/0.5g",
                 route: "IV",
@@ -1529,11 +1542,12 @@ const drugDatabase = [
         drugs: [
             {
                 genericName: "Ciprofloxacin",
-                spec: "200mg/400mg",
+                spec: "2mg/ml 200ml/Btl (400mg)",
                 route: "IV",
                 brands: [
-                    { name: "Cinolone", status: "active", code: "CEDI27", vendor: "信東生技" },
-                    { name: "Seforce", status: "active", code: "CIPI10", vendor: "南光化學" },
+                    { name: "Ciflogen", status: "active", vendor: "瑞士藥廠" },
+                    { name: "Cinolone", status: "inactive", code: "CEDI27", vendor: "信東生技" },
+                    { name: "Seforce", status: "inactive", code: "CIPI10", vendor: "南光化學" },
                     { name: "Ciproxin", status: "inactive" }
                 ],
                 stat: "200–400mg",

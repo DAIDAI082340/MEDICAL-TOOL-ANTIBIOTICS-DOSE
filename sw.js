@@ -1,7 +1,7 @@
 // Service Worker for 臨床抗生素腎功能劑量調整速查系統
-// Version: v0.6.16
+// Version: v0.6.17
 
-const CACHE_NAME = 'antibiotics-dose-v0.6.16';
+const CACHE_NAME = 'antibiotics-dose-v0.6.17';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

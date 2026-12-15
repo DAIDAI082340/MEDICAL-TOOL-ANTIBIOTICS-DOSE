@@ -29,6 +29,7 @@ PD: 1g QD
 1g QD (6–15)","1g QD
 (HD：透析後給藥或QN、HS)","抗綠膿桿菌第三代頭孢菌素主力；主要經腎排泄，腎衰竭蓄積易引發神經毒性 (腦病變、意識混亂、抽搐)；HD 透析後給藥。","FORI06","中國化學","Sintum / Fortum / Cetadime"
 "Cephalosporins (頭孢菌素類)","Zefotam","Cefoperazone/Sulbactam","1000mg/1000mg/Vial","IV","4g (2 vial)","4g (2 vial) Q12H","4g (2 vial) Q12H","4g (2 vial) Q12H","主要經膽汁代謝排泄 (約 75%)，各腎功能分級 (包含透析/洗腎) 劑量皆為 4g (2 vial) Q12H 不需調整；含 N-MTT 側鏈，長期使用宜補充維生素 K 防出血，避免飲酒。","ZEFI01","中國化學","Brosym"
+"Cephalosporins (頭孢菌素類)","Burotam","Cefoperazone/Sulbactam","2gm/2gm/Vial","IV","4g (1 vial)","4g (1 vial) Q12H","4g (1 vial) Q12H","4g (1 vial) Q12H","每瓶含 Cefoperazone 2g + Sulbactam 2g (總劑量 4g/vial)；主要經膽汁代謝排泄 (約 75%)，各腎功能分級 (包含透析/洗腎) 劑量皆為 4g (1 vial) Q12H 不需調整；含 N-MTT 側鏈，長期使用宜補充維生素 K 防出血，避免飲酒。","","永信藥品",""
 "Cephalosporins (頭孢菌素類)","Zavicefta","Ceftazidime/Avibactam","2g/0.5g","IV","—","2g/0.5g Q8H (drip 2h)","1g/0.25g (0.5vial) Q8H (31–50)
 1g/0.25g (0.5vial) Q12H (16–30)","0.75g/0.1875g (0.375vial) QD (6–15)
 0.75g/0.1875g (0.375vial) Q48H (HD)
@@ -50,8 +51,8 @@ PD: 1g QD
 "Carbapenems (碳青黴烯類)","Mepenem","Meropenem","1g","IV","1g / 0.5g","1g Q8H","1g Q12H (25–50)
 0.5g Q12H (10–25)","0.5g QD
 (HD：透析後給藥或QN、HS)","重症首選 Carbapenem，中樞神經毒性抽搐風險低於 Imipenem；重症抗藥性菌株可採 3 小時延長滴注 (Extended Infusion)；HD 透析後給藥。","MERI35","松瑞製藥","Mepem / Meropen"
-"Fluoroquinolones (氟喹諾酮類)","Cinolone","Ciprofloxacin","200mg/400mg","IV","200–400mg","400mg Q12H","200mg Q12H 或 400mg QD","400mg QD
-(HD：透析後給藥或QN、HS)","抗綠膿桿菌 Quinolone 主力；黑框警示：肌腱炎/肌腱斷裂、QTc 延長、重症肌無力惡化、中樞神經興奮；HD 僅清除微量 (<10%)。","CEDI27","信東生技","Ciproxin"
+"Fluoroquinolones (氟喹諾酮類)","Ciflogen","Ciprofloxacin","2mg/ml 200ml/Btl (400mg)","IV","200–400mg","400mg Q12H","200mg Q12H 或 400mg QD","400mg QD
+(HD：透析後給藥或QN、HS)","抗綠膿桿菌 Quinolone 主力；黑框警示：肌腱炎/肌腱斷裂、QTc 延長、重症肌無力惡化、中樞神經興奮；HD 僅清除微量 (<10%)。","","瑞士藥廠","Cinolone / Seforce / Ciproxin"
 "Fluoroquinolones (氟喹諾酮類)","Suxen","Ciprofloxacin","250mg","PO","250–500mg","500mg Q12H","250mg Q12H","250mg Q12H","口服吸收良好；⚠️ 避免與含金屬多價陽離子 (鈣、鎂、鋁制酸劑、鐵劑) 或牛奶同時服用，需間隔至少 2 小時防形成螯合物失效。","CIPO24","永信藥品","Ciproxin"
 "Fluoroquinolones (氟喹諾酮類)","Cravit","Levofloxacin","500mg/750mg","IV/PO","500–750mg","500–750mg QD","500–750mg Q2D","500mg Q2D
 (HD：透析後給藥)","呼吸型 Quinolone，高劑量 (750mg) 適用於綠膿桿菌或重症肺炎；主要經腎排泄，腎衰竭需拉長間隔至 Q2D；注意血糖劇烈波動與 QTc 延長。","LEVI02","健亞生技",""
